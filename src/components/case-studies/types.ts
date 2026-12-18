@@ -42,6 +42,8 @@ export type CaseStudy = {
     suffix: string;
     kind: 'result' | 'scope' | 'coverage';
     qualifier: string;
+    /** Optional secondary currency or conversion note (e.g. '($65,000+ USD)'). */
+    secondaryDisplay?: string;
   };
   deck: string;
   problemHeading: string;
@@ -53,6 +55,14 @@ export type CaseStudy = {
   resultHeading: string;
   result: string;
   closing: string;
+  auditOffer?: {
+    eyebrow?: string;
+    heading: string;
+    body: string;
+    ctaLabel: string;
+    ctaHref: string;
+    badge?: string;
+  };
   tags: string[];
   handled: string[];
   faqs: { question: string; answer: string }[];

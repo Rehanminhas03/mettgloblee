@@ -48,7 +48,6 @@ const ENTRIES = [
     priority: 0.6,
   },
   { path: '/portfolio/sfykea', lastModified: '2026-10-05', priority: 0.8 },
-  { path: '/portfolio/mowing', lastModified: '2026-10-05', priority: 0.8 },
   {
     path: '/portfolio/serenada-mental-health',
     lastModified: '2026-10-05',
@@ -99,6 +98,111 @@ const ENTRIES = [
   {
     path: '/update-google-search-2026',
     lastModified: '2026-09-17',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-fba-inbound-claims',
+    lastModified: '2026-10-24',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-fba-fee-audit',
+    lastModified: '2026-10-24',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-manual-amazon-reimbursement-vs-bots',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-fba-lost-damaged-inventory',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-inbound-placement-fees',
+    lastModified: '2026-10-25',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-custom-portals-vs-saas',
+    lastModified: '2026-10-25',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-b2b-lead-generation-apollo-stack',
+    lastModified: '2026-10-25',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-awd-vs-3pl',
+    lastModified: '2026-10-25',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-nextjs-vs-no-code-portals',
+    lastModified: '2026-10-25',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-dealership-lead-engine',
+    lastModified: '2026-10-28',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-healthcare-clinic-local-seo',
+    lastModified: '2026-10-28',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-meta-ads-agency-ecommerce',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-amazon-fba-reimbursement-service',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-outsourced-ecommerce-operations',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-dealership-erp-software',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-ai-automation-agency-small-business',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-digital-marketing-agency-islamabad',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-software-development-company-pakistan',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-walmart-wfs-reimbursement-claim',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-walmart-wfs-returns-reimbursement',
+    lastModified: '2026-10-30',
+    priority: 0.8,
+  },
+  {
+    path: '/insight-meta-lead-ads-lead-quality',
+    lastModified: '2026-10-30',
     priority: 0.8,
   },
   {
@@ -207,10 +311,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...ENTRIES, ...OPERATIONS_ENTRIES].map(entry => ({
     url: entry.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${entry.path}`,
     lastModified: reviewedToday.has(entry.path)
-      ? '2026-10-22'
+      ? '2026-10-30'
       : UPDATED_PATHS.has(entry.path)
-        ? '2026-10-22'
-        : entry.lastModified,
+        ? '2026-10-30'
+        : entry.lastModified || '2026-10-30',
     priority: entry.priority,
   }));
 }

@@ -14,13 +14,13 @@ import { RETIRED_SERVICE_REDIRECTS } from './src/lib/services';
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
-  "connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-  "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://widget.trustpilot.com https://assets.apollo.io",
+  "connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://widget.trustpilot.com https://assets.apollo.io https://*.apollo.io https://aplo-evnt.com https://*.aplo-evnt.com",
+  "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.trustpilot.com https://cdn.trustpilot.net https://assets.apollo.io https://*.apollo.io https://aplo-evnt.com https://*.aplo-evnt.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "form-action 'self' https://formsubmit.co",
-  "frame-src 'none'",
+  "frame-src 'self' https://widget.trustpilot.com",
   "worker-src 'self'",
   "manifest-src 'self'",
   "frame-ancestors 'none'",
@@ -72,18 +72,28 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/case-studies/:path*',
+        source: '/portfolio/mowing',
         destination: '/portfolio',
         permanent: true,
       },
       {
-        source: '/blog/:num(\\d+)',
-        destination: '/blog',
+        source: '/case-studies/10',
+        destination: '/portfolio/sfykea',
         permanent: true,
       },
       {
-        source: '/services/data-entry',
-        destination: '/services',
+        source: '/case-studies/11',
+        destination: '/portfolio/ittehad-steel',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/12',
+        destination: '/portfolio/hyundai-islamabad',
+        permanent: true,
+      },
+      {
+        source: '/case-studies/13',
+        destination: '/portfolio/jetour-ittehad',
         permanent: true,
       },
       {

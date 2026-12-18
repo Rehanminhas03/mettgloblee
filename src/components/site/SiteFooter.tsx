@@ -13,6 +13,7 @@ import {
   SOCIAL_PROFILES,
 } from '@/lib/site';
 import { SiteLogo } from './SiteLogo';
+import { TrustBox } from '@/components/trustpilot/TrustBox';
 
 const SOCIAL_BADGE =
   'grid h-[28px] w-[28px] flex-none place-items-center rounded-full border border-line bg-white';
@@ -182,40 +183,6 @@ const SOCIALS = [
     ),
   },
   {
-    href: SOCIAL_URLS.reddit,
-    label: 'Reddit',
-    aria: 'Mett Global on Reddit',
-    badge: (
-      <span className={`${SOCIAL_BADGE} border-0 !bg-[#ff4500] text-white`}>
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="h-[14px] w-[14px]"
-          fill="currentColor"
-        >
-          <path d="M24 11.5c0-1.65-1.35-3-3-3-.96 0-1.86.48-2.42 1.24-1.64-1-3.75-1.64-6.07-1.72.08-1.1.4-3.05 1.52-3.7.72-.4 1.73-.24 3 .5C17.2 6.3 18.46 7.5 20 7.5c1.65 0 3-1.35 3-3s-1.35-3-3-3c-1.38 0-2.54.94-2.88 2.22-1.43-.72-2.6-.74-3.5-.32-1.1.52-1.48 2.28-1.57 3.42-2.33.04-4.44.72-6.08 1.72C5.56 9.03 4.66 8.55 3.7 8.55c-1.65 0-3 1.35-3 3 0 1.05.57 1.97 1.42 2.48-.06.4-.12.8-.12 1.22 0 6.07 5.38 11 12 11s12-4.93 12-11c0-.42-.06-.82-.12-1.22.85-.51 1.42-1.43 1.42-2.48zM5.5 14.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5zm12.5 4.8c-1.42 1.05-3.21 1.7-5 1.7s-3.58-.65-5-1.7c-.24-.18-.3-.52-.12-.76.18-.24.52-.3.76-.12 1.15.85 2.65 1.38 4.36 1.38s3.21-.53 4.36-1.38c.24-.18.58-.12.76.12.18.24.12.58-.12.76zm-1-3.3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
-        </svg>
-      </span>
-    ),
-  },
-  {
-    href: SOCIAL_URLS.quora,
-    label: 'Quora',
-    aria: 'Mett Global on Quora',
-    badge: (
-      <span className={`${SOCIAL_BADGE} border-0 !bg-[#a72822] text-white`}>
-        <svg
-          viewBox="170 180 470 490"
-          aria-hidden="true"
-          className="h-[14px] w-[14px]"
-          fill="currentColor"
-        >
-          <path d="M517.363 617.861s.052-.17.119-.348c64.893-40.24 108.288-113.652 108.288-201.617 0-169.462-109.745-229.657-224.465-229.657-108.272 0-225.929 85.062-225.929 232.924 0 169.461 109.72 231.614 224.495 231.614 18.038 0 35.572-2.163 52.399-6.178 0 0 .25.084.41.108 45.218 80.793 112.562 61.241 129.939 54.873 0 0-2.331-14.22-6.411-40.685-32.488-.83-46.964-17.136-58.845-41.034zm-86.841-27.517c-10.28 2.526-20.674 3.515-30.721 3.515-53.408 0-117.372-23.066-117.372-167.022 0-143.926 66.987-183.668 120.399-183.668 53.4 0 115.507 34.25 115.507 178.19 0 65.249-13.275 106.74-32.8 132.656a1.816 1.816 0 0 1-.535-.053c-44.412-57.303-102.041-43.57-115.859-37.348 0 0 1.763 13.143 5.417 37.033 30.483-.009 45.579 15.798 56.124 36.213-.1.221-.16.484-.16.484z" />
-        </svg>
-      </span>
-    ),
-  },
-  {
     href: SOCIAL_URLS.clutch,
     label: 'Clutch',
     aria: 'Mett Global on Clutch',
@@ -257,7 +224,7 @@ const SOCIALS = [
 /** `.footer`, the homepage footer, used on every page. */
 export function SiteFooter() {
   return (
-    <footer className="text-ink px-pad max-b1000:grid-cols-2 max-b1000:gap-x-8 max-b1000:gap-y-10 max-b900:px-7 max-b900:pt-14 max-b900:pb-6 max-b560:grid-cols-1 grid grid-cols-[1.4fr_1fr_0.9fr_1.3fr] gap-x-10 gap-y-12 bg-[#f4f0e8] pt-16 pb-7">
+    <footer className="text-ink px-pad max-b1000:grid-cols-2 max-b1000:gap-x-8 max-b1000:gap-y-10 max-b900:px-7 max-b900:pt-14 max-b900:pb-6 max-b560:grid-cols-1 grid grid-cols-[1.25fr_1.25fr_0.85fr_1.3fr] gap-x-10 gap-y-12 bg-[#f4f0e8] pt-16 pb-7">
       <div className="max-b1000:col-span-full max-b560:col-auto">
         <SiteLogo />
         <p className="text-muted mt-5 mb-0 max-w-[380px] text-sm leading-[1.7]">
@@ -285,29 +252,50 @@ export function SiteFooter() {
           </a>
           <a
             href={PHONE.href}
-            className="hover:text-gold block transition-colors"
+            className="hover:text-gold block transition-colors whitespace-nowrap"
           >
             {PHONE.label}
           </a>
+          <span className="text-muted block text-xs font-normal mt-1">
+            U.S. Business Development:{' '}
+            <a
+              href="tel:+18328580716"
+              className="text-gold font-semibold hover:underline whitespace-nowrap"
+            >
+              +1 (832) 858-0716
+            </a>{' '}
+            ·{' '}
+            <a
+              href="mailto:usman@mettglobal.com"
+              className="text-gold font-semibold hover:underline"
+            >
+              usman@mettglobal.com
+            </a>
+          </span>
         </p>
       </div>
 
-      <nav aria-label="Footer services">
-        <h2 className="text-gold m-0 mb-5 text-[10px] tracking-[.18em] uppercase">
-          Services
-        </h2>
-        <div className="grid gap-3">
-          {SERVICES.map(service => (
-            <Link
-              key={service.href}
-              href={service.href}
-              className="hover:text-gold text-sm transition-colors"
-            >
-              {service.title}
-            </Link>
-          ))}
+      <div className="flex flex-col justify-between">
+        <nav aria-label="Footer services">
+          <h2 className="text-gold m-0 mb-5 text-[10px] tracking-[.18em] uppercase">
+            Services
+          </h2>
+          <div className="grid gap-3">
+            {SERVICES.map(service => (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="hover:text-gold text-sm transition-colors"
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <div className="pt-6 w-fit relative -left-[19px]">
+          <TrustBox className="w-[220px]" />
         </div>
-      </nav>
+      </div>
 
       <nav aria-label="Footer">
         <h2 className="text-gold m-0 mb-5 text-[10px] tracking-[.18em] uppercase">
@@ -331,7 +319,7 @@ export function SiteFooter() {
           Connect
         </h2>
         <div className="grid grid-cols-2 gap-x-5 gap-y-2.5">
-          {SOCIAL_PROFILES.map(profile => {
+          {SOCIAL_PROFILES.filter(profile => profile.label !== 'Trustpilot').map(profile => {
             const social = SOCIALS.find(item => item.href === profile.href);
             return (
               <a
@@ -352,7 +340,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-line text-muted max-b560:flex-col max-b560:gap-2 col-span-full flex items-center justify-between gap-6 border-t pt-6 text-[9px] tracking-[.16em]">
+      <div className="border-line text-muted max-b560:flex-col max-b560:gap-2 col-span-full flex items-center justify-between gap-6 border-t pt-6 pb-20 md:pb-16 text-[9px] tracking-[.16em]">
         <span>
           © <CurrentYear /> METT GLOBAL
         </span>
@@ -369,7 +357,7 @@ export function SiteFooter() {
           <CookieSettingsButton className="hover:text-ink cursor-pointer border-0 bg-transparent p-0 tracking-[inherit] text-inherit uppercase transition-colors" />
           <MotionSettingsButton className="hover:text-ink cursor-pointer border-0 bg-transparent p-0 tracking-[inherit] text-inherit uppercase transition-colors" />
         </nav>
-        <span>ISLAMABAD · PAKISTAN · GLOBAL DELIVERY</span>
+        <span>ISLAMABAD · PAKISTAN · UNITED STATES · GLOBAL DELIVERY</span>
       </div>
     </footer>
   );

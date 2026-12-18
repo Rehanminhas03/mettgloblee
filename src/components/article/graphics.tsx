@@ -34,22 +34,28 @@ export function PolicyGraphic({
 }) {
   return (
     <div
-      className={`${GRAPHIC_BASE} max-b700:grid-cols-1 grid min-h-[320px] grid-cols-3 gap-px overflow-hidden bg-[radial-gradient(circle_at_82%_15%,rgba(223,186,100,.25),transparent_24%),linear-gradient(145deg,#0a0a09,#292316)] !p-px`}
+      className={`${GRAPHIC_BASE} max-b700:grid-cols-1 grid min-h-[280px] grid-cols-3 gap-px overflow-hidden rounded-[26px] border border-[#2b271f] bg-[radial-gradient(circle_at_82%_15%,rgba(223,186,100,.25),transparent_24%),linear-gradient(145deg,#0a0a09,#292316)] !p-px shadow-xl`}
     >
       {facts.map(fact => (
         <div
           key={fact.label}
-          className="flex min-h-[155px] flex-col justify-end bg-[rgba(15,15,13,.92)] p-[30px]"
+          className="flex min-h-[220px] flex-col justify-between bg-[rgba(15,15,13,.95)] p-6 sm:p-8"
         >
-          <small className="text-p-gold2 text-[9px] font-black tracking-[.16em]">
-            {fact.label}
-          </small>
-          <strong className="my-[10px] text-[clamp(30px,4vw,55px)] leading-[.95] tracking-[-.055em]">
-            {fact.value}
-          </strong>
-          <span className="text-[11px] leading-[1.5] text-[#aaa69d]">
-            {fact.note}
-          </span>
+          <div className="h-6 flex items-center">
+            <span className="text-p-gold2 text-[10px] font-black tracking-[.18em] uppercase">
+              {fact.label}
+            </span>
+          </div>
+          <div className="my-auto py-4">
+            <strong className="block text-[clamp(28px,3.5vw,48px)] font-black leading-none tracking-[-.05em] text-white">
+              {fact.value}
+            </strong>
+          </div>
+          <div className="min-h-[42px] flex items-start border-t border-white/10 pt-3">
+            <span className="text-[11px] leading-[1.45] text-[#c4beb1]">
+              {fact.note}
+            </span>
+          </div>
         </div>
       ))}
     </div>
@@ -198,20 +204,29 @@ export function LandedGraphic({
           <div
             key={part.key}
             style={{ flexGrow: Number(part.grow), flexBasis: 0 }}
-            className={`max-b700:px-[7px] max-b700:py-3 flex min-w-0 flex-col justify-between px-[10px] py-[15px] ${part.bg} ${
+            className={`max-b700:px-[5px] max-b700:py-3 flex min-w-0 flex-col justify-between px-[10px] py-[15px] ${part.bg} ${
               part.text ?? 'text-[#11110f]'
             }`}
           >
-            <strong className="max-b480:text-[18px] text-[clamp(18px,3vw,29px)] tracking-[-.05em]">
+            <strong className="max-b480:text-[14px] text-[clamp(16px,3vw,29px)] tracking-[-.05em] truncate">
               {part.amount}
             </strong>
             <small
               className={`max-b700:text-[8px] text-[9px] leading-[1.2] font-black ${
-                part.text ? 'text-white' : 'text-[#11110f]'
-              }`}
+                Number(part.grow) < 4 ? 'hidden sm:block' : ''
+              } ${part.text ? 'text-white' : 'text-[#11110f]'}`}
             >
               {part.label}
             </small>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[10px] text-[#aaa69d] sm:hidden">
+        {parts.map(part => (
+          <div key={part.key} className="flex items-center gap-1.5">
+            <span className={`inline-block h-2 w-2 rounded-full ${part.bg}`} />
+            <span className="font-bold text-white/90">{part.amount}</span>
+            <span>{part.label}</span>
           </div>
         ))}
       </div>

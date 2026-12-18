@@ -1,4 +1,3 @@
-import { PHONE } from '@/lib/navigation';
 import { SITE_URL, SOCIAL_PROFILES, MAPS_URL } from './site';
 import { LEADERSHIP } from './leadership';
 
@@ -14,34 +13,38 @@ export const WEBSITE_JSON_LD = {
 
 export const ORGANIZATION_JSON_LD = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE_URL}/#organization`,
   name: 'Mett Global',
   alternateName: 'Mett Global',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-512.png`,
   description:
-    'Mett Global was founded in 2025 and is based in Islamabad, Pakistan. It builds, grows and automates businesses through digital marketing and growth, web and software development, AI automation and content, and e-commerce and supply chain.',
+    'Headquartered in Islamabad with U.S. business representation, Mett Global builds growth systems, custom software, AI automation & e-commerce ops for Pakistan & U.S. brands.',
   foundingDate: '2025',
   email: 'contact@mettglobal.com',
-  telephone: PHONE.href.slice(4),
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer service',
-    email: 'contact@mettglobal.com',
-    telephone: PHONE.href.slice(4),
-    availableLanguage: ['English', 'Urdu'],
-  },
-  slogan: 'The Art of Digital Excellence',
-  areaServed: [
-    { '@type': 'Country', name: 'United States' },
-    { '@type': 'Country', name: 'United Kingdom' },
-    { '@type': 'Country', name: 'Canada' },
-    { '@type': 'Country', name: 'European Union' },
-    { '@type': 'Country', name: 'United Arab Emirates' },
-    { '@type': 'Country', name: 'Pakistan' },
-    { '@type': 'Place', name: 'Worldwide' },
+  telephone: '+92-313-426-2282',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'contact@mettglobal.com',
+      telephone: '+92-313-426-2282',
+      areaServed: ['PK', 'Global'],
+      availableLanguage: ['English', 'Urdu'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      name: 'Usman Rafiq (Director, U.S. Business Development)',
+      email: 'usman@mettglobal.com',
+      telephone: '+1-832-858-0716',
+      areaServed: 'US',
+      availableLanguage: ['English', 'Urdu'],
+    },
   ],
+  slogan: 'The Art of Digital Excellence',
+  areaServed: ['US', 'PK', 'GB', 'CA', 'EU'],
   knowsAbout: [
     'Digital marketing agency Islamabad',
     'Amazon FBA reimbursement service',
@@ -59,13 +62,26 @@ export const ORGANIZATION_JSON_LD = {
     '@type': 'OfferCatalog',
     name: 'Mett Global Core Services',
     itemListElement: [
+      /* 1. Paid media and social media */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Digital Marketing & Growth Agency',
+          description:
+            'Performance marketing, Meta and Google Ads, SEO, creative production, and full-funnel digital marketing for high-growth businesses and dealerships in the USA and Pakistan.',
+          serviceType: 'Digital Marketing Agency',
+          areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
+      /* 2. Ecommerce and marketplace operations (Amazon and Walmart claims) */
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
           name: 'Amazon FBA Reimbursement & Multi-Channel Logistics Claims',
           description:
-            'Auditing and recovering lost parcel, damaged inventory, and marketplace claims across FedEx, UPS, USPS, Amazon FBA, Walmart WFS in USA, UK, EU, and Canada. Over £50,000+ recovered.',
+            'Auditing and recovering lost parcel, damaged inventory, and marketplace claims across FedEx, UPS, USPS, Amazon FBA, Walmart WFS in USA, UK, EU, and Canada. Over £50,000 recovered in one year for a leading global brand.',
           serviceType: 'Amazon FBA Reimbursement',
           areaServed: [
             'United States',
@@ -92,17 +108,31 @@ export const ORGANIZATION_JSON_LD = {
           ],
         },
       },
+      /* 3. Web and software development */
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Digital Marketing & Growth Agency (Islamabad)',
+          name: 'Web, Custom ERP & Software Development',
           description:
-            'Performance marketing, Meta and Google Ads, SEO, creative production, and full-funnel digital marketing for high-growth businesses and dealerships.',
-          serviceType: 'Digital Marketing Agency',
-          areaServed: ['Islamabad', 'Pakistan', 'Worldwide'],
+            'Modern high-speed web platforms, ecommerce stores, custom CRMs, dealership ERPs, and workflow integrations.',
+          serviceType: 'Software Development',
+          areaServed: ['United States', 'Pakistan', 'Worldwide'],
         },
       },
+      /* 4. AI automation */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Automation, Chatbots & CRM Integration',
+          description:
+            'Operational workflows, intelligent customer assistants, document data extraction, and CRM automation designed to cut repetitive manual tasks.',
+          serviceType: 'AI Automation & Integration',
+          areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
+      /* Industry-specific solutions */
       {
         '@type': 'Offer',
         itemOffered: {
@@ -112,17 +142,6 @@ export const ORGANIZATION_JSON_LD = {
             'End-to-end digital marketing, CRM integration, footfall generation, and lead automation for automotive dealerships.',
           serviceType: 'Automotive Dealership Marketing',
           areaServed: ['Islamabad', 'Pakistan'],
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Web, Custom ERP & Software Development',
-          description:
-            'Modern high-speed web platforms, e-commerce stores, custom CRMs, dealership ERPs, and workflow integrations.',
-          serviceType: 'Software Development',
-          areaServed: ['United States', 'Pakistan', 'Worldwide'],
         },
       },
       {

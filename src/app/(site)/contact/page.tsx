@@ -6,6 +6,7 @@ import { Btn, Section } from '@/components/page/ui';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd, pageMetadata, pageJsonLd } from '@/lib/seo';
 import { ADDRESS_LINE, MAPS_URL } from '@/lib/site';
+import { TimezoneDeskBadge } from '@/components/site/TimezoneDeskBadge';
 
 export const metadata = pageMetadata('/contact');
 
@@ -52,17 +53,20 @@ export default function ContactPage() {
               rel="noopener"
               className={CARD_LINK}
             >
-              WhatsApp +92 300 5193214
+              WhatsApp <span className="whitespace-nowrap">+92 300 5193214</span>
             </a>
             <a href={PHONE.href} className={CARD_LINK}>
-              Call {PHONE.label}
+              Call <span className="whitespace-nowrap">{PHONE.label}</span>
             </a>
           </article>
 
           <article className={CARD}>
-            <small className="text-p-gold font-black tracking-[.15em]">
-              U.S. BUSINESS DEVELOPMENT
-            </small>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <small className="text-p-gold font-black tracking-[.15em]">
+                U.S. BUSINESS DEVELOPMENT
+              </small>
+              <TimezoneDeskBadge label="Recommended for U.S. Time Zones" />
+            </div>
             <h2 className="my-3 text-[26px]">Usman Rafiq</h2>
             <a
               href="https://wa.me/18328580716"
@@ -70,10 +74,10 @@ export default function ContactPage() {
               rel="noopener"
               className={CARD_LINK}
             >
-              WhatsApp +1 (832) 858-0716
+              WhatsApp <span className="whitespace-nowrap">+1 (832) 858-0716</span>
             </a>
             <a href="tel:+18328580716" className={CARD_LINK}>
-              Call +1 (832) 858-0716
+              Call <span className="whitespace-nowrap">+1 (832) 858-0716</span>
             </a>
             <a href="mailto:usman@mettglobal.com" className={CARD_LINK}>
               usman@mettglobal.com

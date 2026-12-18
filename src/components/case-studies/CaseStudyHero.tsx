@@ -25,7 +25,7 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/portfolio">Portfolio</Link>
+              <span>Case Studies</span>
             </li>
             <li aria-current="page">{study.title}</li>
           </ol>
@@ -84,6 +84,11 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
                     ) : null}
                   </span>
                 </p>
+                {study.hero.secondaryDisplay ? (
+                  <p className={styles.statSecondary}>
+                    {study.hero.secondaryDisplay}
+                  </p>
+                ) : null}
                 <p className={styles.statLabel}>{study.hero.label}</p>
                 <p className={styles.statContext}>{study.hero.context}</p>
                 <p className={styles.statContext}>{study.hero.qualifier}</p>
