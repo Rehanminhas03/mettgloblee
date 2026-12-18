@@ -59,7 +59,7 @@ export function Contact() {
           {/* .contact-actions */}
           <div className="border-t border-[rgba(224,188,104,.22)]">
             <a
-              href="https://wa.me/923046551553?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              href="https://wa.me/923005193214?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20project."
               target="_blank"
               rel="noopener"
               className={`group ${ROW}`}
@@ -70,7 +70,7 @@ export function Contact() {
                 <WaIcon />
                 WhatsApp Mett Global
               </span>
-              <b className={ROW_VALUE}>+92 304 6551553</b>
+              <b className={ROW_VALUE}>+92 300 5193214</b>
               <i aria-hidden="true" className={DOT} />
             </a>
 
@@ -89,6 +89,12 @@ export function Contact() {
             <a href="mailto:contact@mettglobal.com" className={`group ${ROW}`}>
               <span className={ROW_LABEL}>Email</span>
               <b className={ROW_VALUE}>contact@mettglobal.com</b>
+              <i aria-hidden="true" className={DOT} />
+            </a>
+
+            <a href="mailto:rehanminhas@mettglobal.com" className={`group ${ROW}`}>
+              <span className={ROW_LABEL}>Email</span>
+              <b className={ROW_VALUE}>rehanminhas@mettglobal.com</b>
               <i aria-hidden="true" className={DOT} />
             </a>
 

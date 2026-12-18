@@ -25,14 +25,14 @@ export const HEADER_CTA: NavLink = {
   label: 'Book a meeting',
 };
 
-/** Main call line. WhatsApp keeps its separate existing number. */
+/** Main call line. WhatsApp uses the same number. */
 export const PHONE = {
-  href: 'tel:+923134262282',
-  label: '+92 313 426 2282',
+  href: 'tel:+923005193214',
+  label: '+92 300 5193214',
 };
 
 export const WHATSAPP_URL =
-  'https://wa.me/923046551553?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+  'https://wa.me/923005193214?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 
 /* ---- Footer ---- */
 

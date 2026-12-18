@@ -34,7 +34,7 @@ export default function AppointmentPage() {
       <ContactBand
         heading="Need a faster answer?"
         copy="Use WhatsApp for a quick fit check before requesting a meeting."
-        ctaHref="https://wa.me/923046551553?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20meeting."
+        ctaHref="https://wa.me/923005193214?text=Hi%20Mett%20Global%2C%20I%27d%20like%20to%20discuss%20a%20meeting."
         ctaLabel="WhatsApp Mett Global"
       />
     </PageShell>

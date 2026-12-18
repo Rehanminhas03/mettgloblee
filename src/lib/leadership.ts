@@ -1,4 +1,3 @@
-import { PHONE } from '@/lib/navigation';
 import type { Leader } from '@/components/page/LeaderCard';
 
 /** Current leadership. Drives the About page and the site's structured data. */
@@ -17,8 +16,6 @@ export const LEADERSHIP: Leader[] = [
     name: 'Muhammad Ahmad Aamir',
     copy: 'Leads business development, sales coordination, eCommerce, logistics, supply chain and operational execution.',
     email: 'ahmad@mettglobal.com',
-    whatsapp: '+923046551553',
-    phone: PHONE,
     linkedin: 'https://www.linkedin.com/in/muhammad-ahmad-aamir-scm',
   },
   {

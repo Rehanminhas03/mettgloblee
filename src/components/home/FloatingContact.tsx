@@ -36,7 +36,7 @@ export function FloatingContact() {
       }`}
     >
       <a
-        href="https://wa.me/923046551553?text=Hi%20Mett%20Global"
+        href="https://wa.me/923005193214?text=Hi%20Mett%20Global"
         target="_blank"
         rel="noopener"
         aria-label="Chat with Mett Global on WhatsApp"

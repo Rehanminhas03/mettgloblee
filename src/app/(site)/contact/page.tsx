@@ -48,12 +48,12 @@ export default function ContactPage() {
             </small>
             <h2 className="my-3 text-[26px]">Mett Global</h2>
             <a
-              href="https://wa.me/923046551553"
+              href="https://wa.me/923005193214"
               target="_blank"
               rel="noopener"
               className={CARD_LINK}
             >
-              WhatsApp <span className="whitespace-nowrap">+92 304 6551553</span>
+              WhatsApp <span className="whitespace-nowrap">+92 300 5193214</span>
             </a>
             <a href={PHONE.href} className={CARD_LINK}>
               Call <span className="whitespace-nowrap">{PHONE.label}</span>
@@ -91,6 +91,9 @@ export default function ContactPage() {
             <h2 className="my-3 text-[26px]">Projects &amp; meetings</h2>
             <a href="mailto:contact@mettglobal.com" className={CARD_LINK}>
               contact@mettglobal.com
+            </a>
+            <a href="mailto:rehanminhas@mettglobal.com" className={CARD_LINK}>
+              rehanminhas@mettglobal.com
             </a>
             <a href="/appointment" className={CARD_LINK}>
               Request a meeting
