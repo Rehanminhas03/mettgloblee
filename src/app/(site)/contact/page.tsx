@@ -47,12 +47,12 @@ export default function ContactPage() {
             </small>
             <h2 className="my-3 text-[26px]">Mett Global</h2>
             <a
-              href="https://wa.me/923046551553"
+              href="https://wa.me/923005193214"
               target="_blank"
               rel="noopener"
               className={CARD_LINK}
             >
-              WhatsApp +92 304 6551553
+              WhatsApp +92 300 5193214
             </a>
             <a href={PHONE.href} className={CARD_LINK}>
               Call {PHONE.label}
