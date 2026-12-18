@@ -91,6 +91,12 @@ export function Contact() {
               <i aria-hidden="true" className={DOT} />
             </a>
 
+            <a href="mailto:rehanminhas@mettglobal.com" className={`group ${ROW}`}>
+              <span className={ROW_LABEL}>Email</span>
+              <b className={ROW_VALUE}>rehanminhas@mettglobal.com</b>
+              <i aria-hidden="true" className={DOT} />
+            </a>
+
             <a
               href={MAPS_URL}
               target="_blank"
