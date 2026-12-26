@@ -139,7 +139,11 @@ export function NavItems({
   className,
   onItemClick,
 }: {
-  items: { name: string; link: string }[];
+  items: {
+    name: string;
+    link: string;
+    children?: { name: string; link: string }[];
+  }[];
   isCurrent: (link: string) => boolean;
   className?: string;
   onItemClick?: () => void;
@@ -154,6 +158,54 @@ export function NavItems({
     >
       {items.map(item => {
         const current = isCurrent(item.link);
+        if (item.children?.length)
+          return (
+            <div key={item.link} className="group relative">
+              <Link
+                href={item.link}
+                onClick={onItemClick}
+                aria-current={current ? 'page' : undefined}
+                className={cn(
+                  'relative inline-flex items-center gap-1 rounded-full px-3 py-2 whitespace-nowrap transition-colors hover:bg-[rgba(184,137,45,.12)] focus-visible:bg-[rgba(184,137,45,.12)] min-[1100px]:px-4',
+                  current ? 'text-gold' : 'text-ink',
+                )}
+              >
+                <span className="relative z-10">{item.name}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-3 w-3 transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </Link>
+              {/* pt-2 bridges the gap so the pointer can reach the panel */}
+              <div className="invisible absolute top-full left-1/2 z-[70] -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <ul className="m-0 grid min-w-[270px] list-none gap-0.5 rounded-2xl border border-[rgba(184,137,45,.22)] bg-[rgba(251,250,246,.98)] p-2 shadow-[0_18px_45px_rgba(38,29,13,.14)]">
+                  {item.children.map(child => (
+                    <li key={child.link}>
+                      <Link
+                        href={child.link}
+                        onClick={onItemClick}
+                        aria-current={isCurrent(child.link) ? 'page' : undefined}
+                        className={cn(
+                          'block rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-colors hover:bg-[rgba(184,137,45,.12)] focus-visible:bg-[rgba(184,137,45,.12)]',
+                          isCurrent(child.link) ? 'text-gold' : 'text-ink',
+                        )}
+                      >
+                        {child.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          );
         return (
           <Link
             key={item.link}

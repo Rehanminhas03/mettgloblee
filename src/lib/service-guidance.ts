@@ -8,16 +8,78 @@ export type GuidanceLink = {
 };
 
 export type Guidance = {
+  /** Heading above the links; defaults to the published-work wording. */
+  heading?: string;
   questions: { question: string; answer: string }[];
   links: GuidanceLink[];
   secondarySection?: {
     heading: string;
     links: GuidanceLink[];
+    /** One plain link under the cards. */
+    footerLink?: { href: string; label: string };
   };
 };
 
 /** Buyer questions and relevant published work, without unsupported promises. */
 export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
+  '/ai-video-studio': {
+    heading: 'Related reading',
+    questions: [
+      {
+        question: 'Which platforms do you produce for?',
+        answer: 'Instagram, Facebook, TikTok and YouTube. Vertical video first.',
+      },
+      {
+        question: 'Is everything made with AI?',
+        answer:
+          'AI tools produce the footage. People write the stories, direct each episode and check it before release.',
+      },
+    ],
+    links: [
+      {
+        href: '/insight-ai-video-brief',
+        title: 'The brief behind useful AI video',
+        copy: 'Why a disciplined brief decides whether AI video does a commercial job.',
+      },
+      {
+        href: '/ai-automation-content',
+        title: 'AI Automation',
+        copy: 'Workflows, assistants and document processing that save your team time.',
+      },
+    ],
+  },
+  '/healthcare-virtual-assistants': {
+    heading: 'Related reading',
+    questions: [
+      {
+        question: 'Do you sign a BAA?',
+        answer:
+          'Yes. We work as a business associate under a signed agreement and follow the safeguards in it.',
+      },
+      {
+        question: 'What hours do assistants work?',
+        answer:
+          'The days, hours and time zone are agreed with each practice before the start.',
+      },
+      {
+        question: 'Can we add or remove an assistant?',
+        answer:
+          'Yes, from the next monthly billing period, with 30 days’ written notice.',
+      },
+    ],
+    links: [
+      {
+        href: '/insight-healthcare-clinic-local-seo',
+        title: 'Local SEO for clinics',
+        copy: 'How private practices capture patient searches and turn them into booked appointments.',
+      },
+      {
+        href: '/digital-marketing-growth',
+        title: 'Grow your practice',
+        copy: 'Websites, local SEO and ads that bring new patients to the front desk.',
+      },
+    ],
+  },
   '/digital-marketing-growth': {
     questions: [
       {
@@ -57,7 +119,7 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
       },
     ],
     secondarySection: {
-      heading: 'U.S. Search & Booking Funnels',
+      heading: 'USA',
       links: [
         {
           href: '/portfolio/serenada-mental-health',
@@ -78,6 +140,10 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
           badge: 'Luxury Transport · Chicago, USA',
         },
       ],
+      footerLink: {
+        href: '/healthcare',
+        label: 'Marketing for US healthcare practices',
+      },
     },
   },
   '/web-software-development': {
@@ -154,6 +220,11 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
   },
   '/ecommerce-supply-chain': {
     questions: [
+      {
+        question: 'Can you recover Amazon FBA, Walmart WFS and courier claims?',
+        answer:
+          'Yes. We file and follow up Amazon FBA reimbursement claims for lost, damaged and returned inventory, Walmart WFS reimbursements, courier and logistics claims for lost or damaged shipments, and audit courier invoices to recover overcharges.',
+      },
       {
         question:
           'What is the 18-Month Historical Claims & Reimbursement Audit?',

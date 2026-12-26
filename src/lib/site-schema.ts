@@ -1,4 +1,13 @@
-import { SITE_URL, SOCIAL_PROFILES, MAPS_URL } from './site';
+import {
+  ADDRESS_PARTS,
+  BRAND_LINE,
+  SITE_URL,
+  SOCIAL_PROFILES,
+  MAPS_URL,
+} from './site';
+import { PHONE } from './navigation';
+
+const TELEPHONE = PHONE.href.replace('tel:', '');
 import { LEADERSHIP } from './leadership';
 
 /* Structured data carried over verbatim from index.html. */
@@ -20,16 +29,16 @@ export const ORGANIZATION_JSON_LD = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-512.png`,
   description:
-    'Headquartered in Islamabad with U.S. business representation, Mett Global builds growth systems, custom software, AI automation & e-commerce ops for Pakistan & U.S. brands.',
+    'Mett Global is a marketing agency with an in-house AI video studio and a managed virtual assistant team. We help US healthcare practices grow and run their front desks, and we help brands publish video every day.',
   foundingDate: '2025',
   email: 'contact@mettglobal.com',
-  telephone: '+92-313-426-2282',
+  telephone: TELEPHONE,
   contactPoint: [
     {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       email: 'contact@mettglobal.com',
-      telephone: '+92-313-426-2282',
+      telephone: TELEPHONE,
       areaServed: ['PK', 'Global'],
       availableLanguage: ['English', 'Urdu'],
     },
@@ -44,6 +53,7 @@ export const ORGANIZATION_JSON_LD = {
     },
   ],
   slogan: 'The Art of Digital Excellence',
+  disambiguatingDescription: BRAND_LINE,
   areaServed: ['US', 'PK', 'GB', 'CA', 'EU'],
   knowsAbout: [
     'Digital marketing agency Islamabad',
@@ -55,6 +65,7 @@ export const ORGANIZATION_JSON_LD = {
     'Web development and Next.js applications',
     'Custom CRM and dealership ERP software',
     'Healthcare and medical clinic SEO',
+    'Healthcare virtual assistants for US practices',
     'AI automation workflows and LLMs',
     'Supply chain and warehouse management',
   ],
@@ -72,6 +83,32 @@ export const ORGANIZATION_JSON_LD = {
             'Performance marketing, Meta and Google Ads, SEO, creative production, and full-funnel digital marketing for high-growth businesses and dealerships in the USA and Pakistan.',
           serviceType: 'Digital Marketing Agency',
           areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
+      /* AI Video Studio */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Video Studio',
+          url: `${SITE_URL}/ai-video-studio`,
+          description:
+            'Short video and animation produced every day: original characters, episode series, launch kits and ad video, reviewed by a person before publishing.',
+          serviceType: 'Video Production',
+          areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
+      /* Healthcare virtual assistants */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Healthcare Virtual Assistants',
+          url: `${SITE_URL}/healthcare-virtual-assistants`,
+          description:
+            'Dedicated virtual assistants for US healthcare practices: calls, scheduling, new patient intake, referrals and billing follow-up. Administrative support only.',
+          serviceType: 'Healthcare Virtual Assistant Services',
+          areaServed: ['United States'],
         },
       },
       /* 2. Ecommerce and marketplace operations (Amazon and Walmart claims) */
@@ -150,7 +187,7 @@ export const ORGANIZATION_JSON_LD = {
           '@type': 'Service',
           name: 'Healthcare & Local Medical Practice SEO',
           description:
-            'Patient-first website design, HIPAA-compliant digital pathways, and local medical SEO for psychiatric, dental, and medical clinics in the United States (Texas, Illinois).',
+            'Patient-first website design, accessible patient journeys, and local medical SEO for psychiatric, dental, and medical clinics in the United States (Texas, Illinois).',
           serviceType: 'Medical SEO & Web Development',
           areaServed: ['United States'],
         },
@@ -181,10 +218,7 @@ export const ORGANIZATION_JSON_LD = {
   })),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Plot # 195, Street 1, I-10/3',
-    addressLocality: 'Islamabad',
-    postalCode: '44000',
-    addressCountry: 'PK',
+    ...ADDRESS_PARTS,
   },
   hasMap: MAPS_URL,
   sameAs: [...SOCIAL_PROFILES.map(profile => profile.href)],

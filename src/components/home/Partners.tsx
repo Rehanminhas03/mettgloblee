@@ -1,77 +1,26 @@
-import { PARTNERS } from '@/lib/partners';
-import {
-  CARD_COPY,
-  CARD_TITLE,
-  CardCta,
-  CardTop,
-  TONES,
-  ToneCard,
-  type Tone,
-} from '@/components/ui/ToneCard';
+import Link from 'next/link';
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
-type Group = {
-  region: 'local' | 'international';
-  label: string;
-  question: string;
-  hint: string;
-  href: string;
-  tone: Tone;
-};
-
-const GROUPS: Group[] = [
+/**
+ * Clients by field, as plain text. Names stay text until logo permission is
+ * in writing. Only list organizations that have approved being referenced.
+ */
+const FIELDS: { field: string; names: string[] }[] = [
+  { field: 'Healthcare, USA', names: ['Serenada Mental Health', 'Prospect Smile'] },
+  { field: 'Transport, USA', names: ["Luxury O'Hare Limo"] },
   {
-    region: 'international',
-    label: 'INTERNATIONAL CASE STUDIES',
-    question: 'Which international businesses trust us?',
-    hint: 'Software, websites and growth for companies abroad.',
-    href: '/portfolio#international',
-    tone: 'cream',
+    field: 'Automotive, Pakistan',
+    names: ['Jetour Ittehad', 'Hyundai Islamabad', 'CSM Ittehad'],
   },
   {
-    region: 'local',
-    label: 'LOCAL CASE STUDIES',
-    question: 'Which Pakistani brands do we work with?',
-    hint: 'Some of the names behind platforms and the industry at home.',
-    href: '/portfolio#local',
-    tone: 'dark',
+    field: 'Industry and tech, Pakistan',
+    names: ['Ittehad Steel', 'MyTrackee', 'SFYKEA'],
   },
 ];
 
-function ClientsCard({ group, count }: { group: Group; count: number }) {
-  const { tone } = group;
-  return (
-    <Reveal className="h-full">
-      <ToneCard tone={tone} href={group.href} className="min-h-[280px]">
-        <CardTop
-          tone={tone}
-          label={group.label}
-          num={String(count).padStart(2, '0')}
-        />
-        <h3 className={`${CARD_TITLE} short:mt-4 mt-8 mb-3 max-w-[480px]`}>
-          {group.question}
-        </h3>
-        <p className={`${CARD_COPY} max-w-[480px] ${TONES[tone].copy}`}>
-          {group.hint}
-        </p>
-        <CardCta tone={tone}>Reveal the clients</CardCta>
-      </ToneCard>
-    </Reveal>
-  );
-}
-
-/**
- * `.partners`, two cards, one for local clients and one for international,
- * that hold the names back on purpose and lead into the matching group on the
- * portfolio page. The counts come from `lib/partners`.
- */
+/** `.partners`, clients and partners grouped by field, with one portfolio link. */
 export function Partners() {
-  const count = (region: Group['region']) =>
-    region === 'international'
-      ? 10
-      : PARTNERS.filter(partner => partner.region === region).length;
-
   return (
     <section
       id="partners"
@@ -81,29 +30,40 @@ export function Partners() {
       <SectionHeader
         kicker="02 / Clients & partners"
         dark
-        equalColumns
-        centerCopy
         heading={
           <>
-            Trusted by brands
+            Clients and partners,
             <br />
-            <span className="text-gold2">people already know.</span>
+            <span className="text-gold2">by field.</span>
           </>
         }
-      >
-        Organizations we have delivered growth, technology and operations work
-        for, locally in Pakistan and for international businesses.
-      </SectionHeader>
+      />
 
-      <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-8">
-        {GROUPS.map(group => (
-          <ClientsCard
-            key={group.region}
-            group={group}
-            count={count(group.region)}
-          />
-        ))}
-      </div>
+      <Reveal>
+        <dl className="m-0 border-t border-white/15">
+          {FIELDS.map(group => (
+            <div
+              key={group.field}
+              className="max-b760:grid-cols-1 max-b760:gap-1 grid grid-cols-[.4fr_1fr] gap-6 border-b border-white/15 py-5"
+            >
+              <dt className="text-gold2 text-[11px] font-extrabold tracking-[.16em] uppercase">
+                {group.field}
+              </dt>
+              <dd className="m-0 text-[clamp(18px,2vw,24px)] tracking-[-.02em]">
+                {group.names.join(', ')}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 mb-0">
+          <Link
+            href="/portfolio"
+            className="text-gold2 text-sm font-extrabold hover:underline"
+          >
+            See the portfolio →
+          </Link>
+        </p>
+      </Reveal>
     </section>
   );
 }

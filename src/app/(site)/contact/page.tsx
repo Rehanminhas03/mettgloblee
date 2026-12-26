@@ -95,6 +95,9 @@ export default function ContactPage() {
             <a href="mailto:rehanminhas@mettglobal.com" className={CARD_LINK}>
               rehanminhas@mettglobal.com
             </a>
+            <small className="text-p-muted -mt-2 mb-2 block text-xs">
+              Direct line to Rehan Minhas
+            </small>
             <a href="/appointment" className={CARD_LINK}>
               Request a meeting
             </a>

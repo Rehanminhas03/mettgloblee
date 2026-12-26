@@ -6,12 +6,18 @@ import { Hero } from '@/components/home/Hero';
 import { Intro } from '@/components/home/Intro';
 import { HomeTracking } from '@/components/home/HomeTracking';
 import { Partners } from '@/components/home/Partners';
+import { ProofStrip } from '@/components/home/ProofStrip';
 import { Services } from '@/components/home/Services';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { pageMetadata } from '@/lib/seo';
 import { FAQS } from '@/lib/faqs';
-import { SITE_URL, MAPS_URL, SOCIAL_PROFILES } from '@/lib/site';
+import {
+  ADDRESS_PARTS,
+  SITE_URL,
+  MAPS_URL,
+  SOCIAL_PROFILES,
+} from '@/lib/site';
 
 export const metadata = pageMetadata('/');
 
@@ -39,15 +45,7 @@ const PROFESSIONAL_SERVICE_JSON_LD = {
   hasMap: MAPS_URL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Plot # 195, Street 1, I-10/3',
-    addressLocality: 'Islamabad',
-    postalCode: '44000',
-    addressCountry: 'PK',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 33.6515,
-    longitude: 73.045,
+    ...ADDRESS_PARTS,
   },
   openingHoursSpecification: [
     {
@@ -80,6 +78,26 @@ const PROFESSIONAL_SERVICE_JSON_LD = {
           url: `${SITE_URL}/digital-marketing-growth`,
           description:
             'Performance marketing, paid ads, SEO, conversion rate optimization and scalable brand acquisition funnels.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Video Studio',
+          url: `${SITE_URL}/ai-video-studio`,
+          description:
+            'Short video and animation produced every day: characters, episode series, launch kits and ad video, reviewed by a person before publishing.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Healthcare Virtual Assistants',
+          url: `${SITE_URL}/healthcare-virtual-assistants`,
+          description:
+            'Dedicated virtual assistants for US healthcare practices: calls, scheduling, new patient intake, referrals and billing follow-up.',
         },
       },
       {
@@ -142,6 +160,7 @@ export default function HomePage() {
         <Intro />
         <main id="main-content" data-home>
           <Hero />
+          <ProofStrip />
           <Services />
           <Partners />
           <Faq />

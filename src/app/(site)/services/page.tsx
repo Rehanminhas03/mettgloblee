@@ -18,14 +18,15 @@ export default function ServicesPage() {
           CAPABILITIES
         </span>
         <h1 className="my-[24px] mb-[34px] text-[clamp(40px,5.2vw,72px)] leading-[1.02] tracking-[-.045em]">
-          Four services.
+          Three services lead.
           <br />
           <span className="text-p-gold">One connected team.</span>
         </h1>
         <p className="text-p-muted max-b620:text-[16px] my-[1em] max-w-[780px] text-[18px] leading-[1.75]">
-          Digital Marketing & Growth, Web & Software Development, AI Automation
-          & Content, and E-Commerce & Supply Chain, combined around your
-          business problem instead of sold as separate silos.
+          Marketing & Growth, AI Video Studio and Healthcare Virtual
+          Assistants lead. Web & Software, AI Automation and E-Commerce &
+          Supply Chain support them, all combined around your business problem
+          instead of sold as separate silos.
         </p>
       </section>
 
@@ -35,12 +36,14 @@ export default function ServicesPage() {
           {SERVICES.map(service => (
             <article
               key={service.href}
-              className="border-p-line flex flex-col rounded-3xl border bg-white/[.62] p-8"
+              className={`border-p-line flex flex-col rounded-3xl border bg-white/[.62] ${service.lead ? 'p-10' : 'p-8'}`}
             >
               <small className="text-p-gold text-[10px] font-black tracking-[.16em]">
                 {service.num}
               </small>
-              <h2 className="mt-[18px] mb-3 text-[30px] leading-[1.08] tracking-[-.035em]">
+              <h2
+                className={`mt-[18px] mb-3 leading-[1.08] tracking-[-.035em] ${service.lead ? 'text-[38px]' : 'text-[26px]'}`}
+              >
                 {service.title}
               </h2>
               <p className="text-p-muted m-0 leading-[1.7]">

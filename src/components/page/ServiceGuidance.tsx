@@ -6,6 +6,7 @@ export function ServiceGuidance({ path }: { path: ServicePath }) {
   const guidance = SERVICE_GUIDANCE[path];
   return (
     <>
+      {guidance.links.length ? (
       <section
         className="max-b620:px-6 px-[8vw] py-16"
         aria-labelledby="service-work-heading"
@@ -14,7 +15,7 @@ export function ServiceGuidance({ path }: { path: ServicePath }) {
           id="service-work-heading"
           className="mb-8 text-[clamp(30px,4vw,48px)] leading-[1.1] tracking-[-.04em]"
         >
-          Explore the work behind the service
+          {guidance.heading ?? 'Explore the work behind the service'}
         </h2>
         <div className="max-b900:grid-cols-1 grid grid-cols-3 gap-5">
           {guidance.links.map(link => (
@@ -67,9 +68,20 @@ export function ServiceGuidance({ path }: { path: ServicePath }) {
                 </Link>
               ))}
             </div>
+            {guidance.secondarySection.footerLink ? (
+              <p className="mt-6 mb-0">
+                <Link
+                  href={guidance.secondarySection.footerLink.href}
+                  className="text-p-gold text-sm font-black"
+                >
+                  {guidance.secondarySection.footerLink.label} →
+                </Link>
+              </p>
+            ) : null}
           </div>
         ) : null}
       </section>
+      ) : null}
       <section
         className="max-b620:px-6 px-[8vw] py-16"
         aria-labelledby="service-questions-heading"

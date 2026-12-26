@@ -7,6 +7,7 @@ import { FOOTER_NAV, LEGAL_NAV } from '@/lib/navigation';
 import { SERVICES } from '@/lib/services';
 import {
   ADDRESS_LINE,
+  BRAND_LINE,
   MAPS_URL,
   BUSINESS_PROFILE_URL,
   SOCIAL_URLS,
@@ -228,8 +229,7 @@ export function SiteFooter() {
       <div className="max-b1000:col-span-full max-b560:col-auto">
         <SiteLogo />
         <p className="text-muted mt-5 mb-0 max-w-[380px] text-sm leading-[1.7]">
-          Strategy, creative, technology and operations brought together for
-          practical business outcomes.
+          {BRAND_LINE}
         </p>
         <address className="text-muted mt-4 max-w-[380px] text-sm leading-[1.7] not-italic">
           {ADDRESS_LINE}

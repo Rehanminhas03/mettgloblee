@@ -20,9 +20,19 @@ export const DURATIONS = [
 ];
 
 export const TOPICS = [
-  { value: 'General / multi-service discussion', label: 'General' },
-  { value: 'Digital Marketing & Growth', label: 'Marketing & growth' },
-  { value: 'Web & Software Development', label: 'Web & software' },
-  { value: 'AI Automation & Content', label: 'AI automation' },
-  { value: 'E-Commerce & Supply Chain', label: 'E-commerce & supply chain' },
+  { slug: 'general', value: 'General / multi-service discussion', label: 'General' },
+  { slug: 'marketing', value: 'Digital Marketing & Growth', label: 'Marketing & growth' },
+  { slug: 'ai-video', value: 'AI Video Studio', label: 'AI video' },
+  {
+    slug: 'healthcare-va',
+    value: 'Healthcare Virtual Assistants',
+    label: 'Healthcare virtual assistants',
+  },
+  { slug: 'web-software', value: 'Web & Software Development', label: 'Web & software' },
+  { slug: 'ai-automation', value: 'AI Automation & Content', label: 'AI automation' },
+  {
+    slug: 'ecommerce',
+    value: 'E-Commerce & Supply Chain',
+    label: 'E-commerce & supply chain',
+  },
 ];

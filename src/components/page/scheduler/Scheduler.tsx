@@ -201,7 +201,11 @@ export function Scheduler() {
     const result = await submission.submit(form);
     if (result?.outcome === 'accepted') {
       if (!result.edited) setSent(true);
-      track('meeting_request', { meeting_type: meetingType });
+      const topic = String(new FormData(form).get('topic') ?? '');
+      track('meeting_request', {
+        meeting_type: meetingType,
+        ...(topic ? { service: topic } : {}),
+      });
     }
   };
 

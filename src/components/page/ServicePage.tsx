@@ -48,7 +48,7 @@ export function ServicePage({
       <ContactBand
         heading={service.band.heading}
         copy={service.band.copy}
-        ctaHref="/appointment"
+        ctaHref={`/appointment?topic=${service.topic}`}
         ctaLabel={service.band.cta}
       />
     </PageShell>

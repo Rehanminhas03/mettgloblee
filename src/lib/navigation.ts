@@ -8,12 +8,20 @@
 
 import { SERVICES } from './services';
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; label: string; children?: NavLink[] };
 
 /* ---- Header ---- */
 
 export const HEADER_NAV: NavLink[] = [
-  { href: '/services', label: 'Services' },
+  {
+    href: '/services',
+    label: 'Services',
+    children: SERVICES.map(service => ({
+      href: service.href,
+      label: service.formLabel,
+    })),
+  },
+  { href: '/healthcare', label: 'Healthcare' },
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
@@ -41,6 +49,7 @@ export const FOOTER_NAV: NavLink[] = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/about', label: 'About' },
   { href: '/about#company-facts', label: 'Company facts' },
+  { href: '/trust', label: 'Trust' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
   { href: '/appointment', label: 'Book a meeting' },

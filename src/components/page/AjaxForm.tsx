@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useFormSubmission } from '@/hooks/useFormSubmission';
 import { useHydrated } from '@/hooks/useHydrated';
@@ -24,9 +24,14 @@ export function AjaxForm({
     event.preventDefault();
     if (!hydrated || (submission.state === 'accepted' && !submission.edited))
       return;
-    const result = await submission.submit(event.currentTarget);
+    const form = event.currentTarget;
+    const service = String(new FormData(form).get('service') ?? '');
+    const result = await submission.submit(form);
     if (result?.outcome === 'accepted')
-      track('generate_lead', { form_location: location.pathname });
+      track('generate_lead', {
+        form_location: location.pathname,
+        ...(service ? { service } : {}),
+      });
   };
   return (
     <>

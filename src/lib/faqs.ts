@@ -5,12 +5,16 @@ export const FAQS = [
     a: 'Mett Global was founded in 2025 and is based in Islamabad, Pakistan. It is led by founder Hammad Ayub, co-founder and COO Muhammad Ahmad Aamir, and Usman Rafiq, Director of U.S. Business Development.',
   },
   {
-    q: 'What does Mett Global actually do?',
-    a: 'We build, grow and automate businesses through four services: Digital Marketing & Growth, Web & Software Development (including custom CRMs), AI Automation & Content, and E-Commerce & Supply Chain. We combine them around a defined business problem.',
+    q: 'What does Mett Global do?',
+    a: 'Mett Global is a marketing agency with an AI video studio and a virtual assistant team. We run marketing and websites, produce short video and animation, and provide virtual assistants to US healthcare practices. Web and software, AI automation and e-commerce operations support that work.',
   },
   {
-    q: 'Can you recover Amazon FBA, Walmart WFS and courier claims?',
-    a: 'Yes. We file and follow up Amazon FBA reimbursement claims for lost, damaged and returned inventory, Walmart WFS reimbursements, courier and logistics claims for lost or damaged shipments, and audit courier invoices to recover overcharges.',
+    q: 'Do you provide virtual assistants for US healthcare practices?',
+    a: 'Yes. A dedicated assistant handles calls, scheduling, new patient intake, referrals and billing follow-up inside your own systems. The work is administrative only, and a Business Associate Agreement is signed before any patient information is accessed.',
+  },
+  {
+    q: 'What does the AI video studio produce?',
+    a: 'Short video and animation for social media and advertising: original characters, daily episode series, launch kits and product video. A person reviews every video before it is published.',
   },
   {
     q: 'How does an engagement usually start?',

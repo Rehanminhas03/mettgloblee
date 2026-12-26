@@ -17,13 +17,28 @@ export const CONSENT_STORAGE_KEY = 'mett_cookie_consent';
 /** Window event that reopens the cookie banner (footer "Cookie settings"). */
 export const COOKIE_SETTINGS_EVENT = 'mett:cookie-settings';
 
+/** The one short line used in the footer and the site data. */
+export const BRAND_LINE =
+  'Marketing, AI video and virtual assistants for growing businesses.';
+
 /** Office address and its Google Maps link. */
 export const ADDRESS_LINE =
-  'Plot # 195, Street 1, I-10/3, Islamabad 44000, Pakistan';
+  'Elevé, 2nd Floor, Plot No. 17, F-6 Markaz, Islamabad 44200, Pakistan';
+/** Structured address parts for JSON-LD, matching `ADDRESS_LINE`. */
+export const ADDRESS_PARTS = {
+  streetAddress: 'Elevé, 2nd Floor, Plot No. 17, F-6 Markaz',
+  addressLocality: 'Islamabad',
+  postalCode: '44200',
+  addressCountry: 'PK',
+} as const;
 /** Business Profile share link supplied by the owner. */
 export const BUSINESS_PROFILE_URL = 'https://share.google/4dQhYgKMuqcFVdiuL';
-/** Office building pin; the building is listed on Google as NESL IT. */
-export const MAPS_URL = 'https://maps.app.goo.gl/9PrdtKZQhU1X93em7';
+/**
+ * Map link for the office. A Google Maps search for the address, so it always
+ * lands on the F-6 Markaz location. Swap for a pinned short link once the
+ * Business Profile for the new office exists.
+ */
+export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_LINE)}`;
 
 /**
  * Official social profiles. The footer, the About page and the Organization

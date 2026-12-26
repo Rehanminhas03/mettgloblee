@@ -9,8 +9,8 @@ import { ADDRESS_LINE, MAPS_URL } from '@/lib/site';
 import { TimezoneDeskBadge } from '@/components/site/TimezoneDeskBadge';
 
 const SERVICE_OPTIONS = [
-  ...SERVICES.map(service => service.formLabel),
   'Not sure yet',
+  ...SERVICES.map(service => service.formLabel),
 ];
 
 const ROW =
@@ -93,7 +93,7 @@ export function Contact() {
             </a>
 
             <a href="mailto:rehanminhas@mettglobal.com" className={`group ${ROW}`}>
-              <span className={ROW_LABEL}>Email</span>
+              <span className={ROW_LABEL}>Email, Rehan Minhas</span>
               <b className={ROW_VALUE}>rehanminhas@mettglobal.com</b>
               <i aria-hidden="true" className={DOT} />
             </a>

@@ -240,6 +240,12 @@ const BLOCKS: Block[] = [
         <SourceNote>
           For local healthcare SEO, HIPAA-compliant patient acquisition funnels, and medical practice reputation management, consult Mett Global’s Digital Marketing & Growth practice.
         </SourceNote>
+        <SourceLink href="/healthcare-virtual-assistants">
+          Mett Global: Healthcare Virtual Assistants
+        </SourceLink>
+        <SourceLink href="/healthcare">
+          Mett Global: Healthcare marketing and assistants for US practices
+        </SourceLink>
       </>
     ),
   },

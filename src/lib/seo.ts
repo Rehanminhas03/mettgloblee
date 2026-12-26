@@ -18,14 +18,24 @@ export type PageSeo = { title: string; description: string };
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Digital Marketing, Software & Ecommerce | Mett Global',
+    title: 'Marketing, AI Video & Virtual Assistants | Mett Global',
     description:
-      'Mett Global helps businesses in the USA and Pakistan grow with digital marketing, custom software, AI automation and ecommerce operations.',
+      'Mett Global is a marketing agency with an AI video studio and a virtual assistant team. We help US healthcare practices and growing brands.',
   },
   '/services': {
-    title: 'Marketing, Software, AI & Ecommerce Services | Mett Global',
+    title: 'Services: Marketing, AI Video, Assistants | Mett Global',
     description:
-      'Four connected capabilities from our Islamabad HQ for US and Pakistani businesses: digital marketing, custom software, AI automation and supply chain.',
+      'Six connected services: marketing, an AI video studio, healthcare virtual assistants, software, AI automation and e-commerce operations.',
+  },
+  '/healthcare': {
+    title: 'Healthcare Marketing & Virtual Assistants | Mett Global',
+    description:
+      'Websites, local SEO and virtual assistants for US healthcare practices. See our work for a mental health clinic and a dental clinic.',
+  },
+  '/trust': {
+    title: 'Trust & Data Protection | Mett Global',
+    description:
+      'How Mett Global protects client data, supports healthcare practices under a BAA and reviews every AI video before it is published.',
   },
   '/about': {
     title:
@@ -41,7 +51,7 @@ export const PAGE_SEO = {
   '/contact': {
     title: 'Contact Mett Global | Pakistan & USA',
     description:
-      'Start a project with Mett Global. Contact our Islamabad HQ (+92 313 426 2282) or US Business Development Director Usman Rafiq (+1 832-858-0716).',
+      'Start a project with Mett Global. Contact our Islamabad HQ (+92 300 5193214) or US Business Development Director Usman Rafiq (+1 832-858-0716).',
   },
   '/appointment': {
     title: 'Book a Strategy Call | Mett Global',
@@ -79,6 +89,16 @@ export const PAGE_SEO = {
     title: 'Meta Ads & Digital Marketing Agency | Mett Global',
     description:
       'Full-funnel digital marketing, Meta and Google Ads, SEO, and CRM automation for growing businesses in the USA and Pakistan.',
+  },
+  '/ai-video-studio': {
+    title: 'AI Video Studio: Short Video & Animation | Mett Global',
+    description:
+      'Short video and animation produced every day: characters, episode series, launch kits and ad video. Every video is reviewed by a person.',
+  },
+  '/healthcare-virtual-assistants': {
+    title: 'Healthcare Virtual Assistants, US Practices | Mett Global',
+    description:
+      'Dedicated virtual assistants for US healthcare practices: calls, scheduling, intake, referrals and billing follow-up. Month to month.',
   },
   '/web-software-development': {
     title: 'Web Apps, ERP & Software Development | Mett Global',
@@ -397,6 +417,8 @@ export function breadcrumbJsonLd(path: PagePath) {
 /** The service routes that also receive `Service` JSON-LD. */
 export const SERVICE_PATHS = [
   '/digital-marketing-growth',
+  '/ai-video-studio',
+  '/healthcare-virtual-assistants',
   '/web-software-development',
   '/ai-automation-content',
   '/ecommerce-supply-chain',

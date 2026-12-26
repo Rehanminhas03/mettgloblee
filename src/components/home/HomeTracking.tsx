@@ -34,7 +34,8 @@ export function HomeTracking() {
         track('whatsapp_click', {
           location: link.closest('aside.fixed') ? 'floating' : 'contact',
         });
-      } else if (href.startsWith('tel:')) track('phone_click');
+      } else if (href.startsWith('tel:'))
+        track('phone_click', { service: location.pathname });
       else if (href.startsWith('mailto:')) track('email_click');
       else if (href.includes('/appointment'))
         track('appointment_intent', {
