@@ -13,13 +13,14 @@ import {
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
-/** Tone rhythm for the lead services: dark, light (then cream, dark spare). */
+/** Tone rhythm for the three lead services: dark, light, cream. */
 const TONE_BY_NUM: Record<string, Tone> = {
   '01': 'dark',
   '02': 'light',
   '03': 'cream',
   '04': 'dark',
   '05': 'light',
+  '06': 'cream',
 };
 
 /**
@@ -64,8 +65,8 @@ function Divider() {
 }
 
 /**
- * `.services`, the four services as compact cards, over two sections of
- * two. The sections keep their natural height (no forced full screen) so the
+ * `.services`, three lead services as compact cards and the rest in a slim
+ * row. The sections keep their natural height (no forced full screen) so the
  * gap between the rows stays even. A gold rule separates the hero above from
  * the first row.
  */
@@ -86,15 +87,15 @@ export function Services() {
             kicker="01 / Services"
             heading={
               <>
-                We build, grow,{' '}
+                Marketing, AI video{' '}
                 <span className="text-gold font-serif font-normal">
-                  and automate businesses.
+                  and virtual assistants.
                 </span>
               </>
             }
           />
 
-          <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-8">
+          <div className="max-b1000:grid-cols-1 grid grid-cols-3 gap-6">
             {lead.map(service => (
               <ServiceCard key={service.href} service={service} />
             ))}

@@ -1,6 +1,6 @@
 # Mett Global
 
-> Mett Global is a digital marketing agency, custom software development consultancy, and ecommerce supply chain operations firm founded in 2025. Headquartered in Islamabad, Pakistan with U.S. business representation, Mett Global actively serves clients in the USA and Pakistan, as well as worldwide.
+> Mett Global is a marketing agency with an AI video studio and a managed healthcare virtual assistant team, plus custom software, AI automation and ecommerce supply chain operations, founded in 2025. Headquartered in Islamabad, Pakistan with U.S. business representation, Mett Global actively serves clients in the USA and Pakistan, as well as worldwide.
 
 Serving clients in the USA and Pakistan.
 
@@ -16,22 +16,26 @@ Serving clients in the USA and Pakistan.
 - **Automotive and Dealership Marketing**: Full-funnel digital marketing, billboard visibility, CRM lead automation, and showroom footfall generation. Verified results include Jetour Ittehad (1,000+ verified leads and 50+ confirmed bookings) and CSM Ittehad EV launch (about 400 leads and 112 confirmed showroom visits).
 - **Search Engine Optimization**: High-authority technical SEO, Local Map Pack optimization, and Answer Engine Optimization (AEO).
 
-### 2. Healthcare Virtual Assistants (USA)
+### 2. AI Video Studio
+- **Short video and animation produced every day**: original characters with style guides, numbered daily episode series, social launch kits and ad and product video. A person reviews every video before it is published.
+- Page: https://www.mettglobal.com/ai-video-studio
+
+### 3. Healthcare Virtual Assistants (USA)
 - **Dedicated virtual assistants for US healthcare practices**: calls and scheduling, new patient intake, referrals and messages, letters and records, billing and balance follow-up, and lab and refill requests routed to the provider for approval.
 - **Administrative support only**: assistants do not give medical advice or make clinical decisions. A Business Associate Agreement is signed before any patient information is accessed. Month to month.
 - Page: https://www.mettglobal.com/healthcare-virtual-assistants
 
-### 3. Ecommerce and Marketplace Operations (Amazon and Walmart Claims)
+### 4. Ecommerce and Marketplace Operations (Amazon and Walmart Claims)
 - **Marketplace Claims Recovery**: Manual forensic audits for Amazon FBA and Walmart WFS lost, damaged, and customer return discrepancies. Over £50,000 recovered in one year for a leading global brand.
 - **Multichannel Marketplace Operations**: Catalog management, inventory planning, and daily operations across Amazon, Walmart Marketplace, Shopify, and eBay.
 - **Remote Warehouse and 3PL Coordination**: Coordinating inbound shipments, pallet prep, and freight invoice reconciliation.
 
-### 4. Web and Software Development
+### 5. Web and Software Development
 - **Custom Dealership ERP and CRM Software**: Tailored platforms connecting vehicle inventory, speed-to-lead routing, and showroom workflows (currently in active development).
 - **High-Performance Web Platforms**: Next.js, TypeScript, and Tailwind CSS architectures engineered for sub-second load times and high Core Web Vitals.
 - **Mobile and Portal Engineering**: Cross-platform Flutter mobile applications and secure B2B client partner portals.
 
-### 5. AI Automation
+### 6. AI Automation
 - **Workflow Automation**: Eliminating manual data entry between forms, spreadsheets, CRMs, and accounting ledgers.
 - **Speed-to-Lead and Customer Inquiries**: Instant WhatsApp/SMS notifications, automated lead routing, and customer support triage assistants with human-in-the-loop review.
 

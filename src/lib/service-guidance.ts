@@ -15,11 +15,39 @@ export type Guidance = {
   secondarySection?: {
     heading: string;
     links: GuidanceLink[];
+    /** One plain link under the cards. */
+    footerLink?: { href: string; label: string };
   };
 };
 
 /** Buyer questions and relevant published work, without unsupported promises. */
 export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
+  '/ai-video-studio': {
+    heading: 'Related reading',
+    questions: [
+      {
+        question: 'Which platforms do you produce for?',
+        answer: 'Instagram, Facebook, TikTok and YouTube. Vertical video first.',
+      },
+      {
+        question: 'Is everything made with AI?',
+        answer:
+          'AI tools produce the footage. People write the stories, direct each episode and check it before release.',
+      },
+    ],
+    links: [
+      {
+        href: '/insight-ai-video-brief',
+        title: 'The brief behind useful AI video',
+        copy: 'Why a disciplined brief decides whether AI video does a commercial job.',
+      },
+      {
+        href: '/ai-automation-content',
+        title: 'AI Automation',
+        copy: 'Workflows, assistants and document processing that save your team time.',
+      },
+    ],
+  },
   '/healthcare-virtual-assistants': {
     heading: 'Related reading',
     questions: [
@@ -91,7 +119,7 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
       },
     ],
     secondarySection: {
-      heading: 'U.S. Search & Booking Funnels',
+      heading: 'USA',
       links: [
         {
           href: '/portfolio/serenada-mental-health',
@@ -112,6 +140,10 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
           badge: 'Luxury Transport · Chicago, USA',
         },
       ],
+      footerLink: {
+        href: '/healthcare',
+        label: 'Marketing for US healthcare practices',
+      },
     },
   },
   '/web-software-development': {

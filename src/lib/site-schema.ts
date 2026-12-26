@@ -85,6 +85,19 @@ export const ORGANIZATION_JSON_LD = {
           areaServed: ['United States', 'Pakistan', 'Worldwide'],
         },
       },
+      /* AI Video Studio */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Video Studio',
+          url: `${SITE_URL}/ai-video-studio`,
+          description:
+            'Short video and animation produced every day: original characters, episode series, launch kits and ad video, reviewed by a person before publishing.',
+          serviceType: 'Video Production',
+          areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
       /* Healthcare virtual assistants */
       {
         '@type': 'Offer',

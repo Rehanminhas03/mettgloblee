@@ -6,6 +6,7 @@ import { Hero } from '@/components/home/Hero';
 import { Intro } from '@/components/home/Intro';
 import { HomeTracking } from '@/components/home/HomeTracking';
 import { Partners } from '@/components/home/Partners';
+import { ProofStrip } from '@/components/home/ProofStrip';
 import { Services } from '@/components/home/Services';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
@@ -83,6 +84,16 @@ const PROFESSIONAL_SERVICE_JSON_LD = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          name: 'AI Video Studio',
+          url: `${SITE_URL}/ai-video-studio`,
+          description:
+            'Short video and animation produced every day: characters, episode series, launch kits and ad video, reviewed by a person before publishing.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
           name: 'Healthcare Virtual Assistants',
           url: `${SITE_URL}/healthcare-virtual-assistants`,
           description:
@@ -149,6 +160,7 @@ export default function HomePage() {
         <Intro />
         <main id="main-content" data-home>
           <Hero />
+          <ProofStrip />
           <Services />
           <Partners />
           <Faq />

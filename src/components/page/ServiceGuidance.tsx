@@ -68,6 +68,16 @@ export function ServiceGuidance({ path }: { path: ServicePath }) {
                 </Link>
               ))}
             </div>
+            {guidance.secondarySection.footerLink ? (
+              <p className="mt-6 mb-0">
+                <Link
+                  href={guidance.secondarySection.footerLink.href}
+                  className="text-p-gold text-sm font-black"
+                >
+                  {guidance.secondarySection.footerLink.label} →
+                </Link>
+              </p>
+            ) : null}
           </div>
         ) : null}
       </section>

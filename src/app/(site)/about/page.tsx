@@ -20,8 +20,8 @@ export const metadata = pageMetadata('/about');
 
 const STATS = [
   { value: '2025', label: 'Founded' },
-  { value: String(SERVICES.length), label: 'Service lines' },
-  { value: 'Global', label: 'US · UK · EU · PK' },
+  { value: '3', label: 'Lead services' },
+  { value: 'Global', label: 'US · UK · Canada · EU · Pakistan' },
 ];
 
 const FACT_HEADING =

@@ -42,6 +42,7 @@ export type Service = {
 
 export type ServicePath =
   | '/digital-marketing-growth'
+  | '/ai-video-studio'
   | '/healthcare-virtual-assistants'
   | '/web-software-development'
   | '/ai-automation-content'
@@ -54,7 +55,7 @@ export const SERVICES: Service[] = [
     lead: true,
     topic: 'marketing',
     title: 'Digital Marketing & Growth',
-    short: 'Strategy, creative, media and analytics for measurable growth.',
+    short: 'Ads, social media, SEO and websites that bring in customers.',
     cardPoints: [
       'Performance Marketing',
       'Social Media Management',
@@ -73,7 +74,7 @@ export const SERVICES: Service[] = [
       'Brand & Media Marketing',
       'Analytics & Conversion Optimization',
     ],
-    formLabel: 'Digital Marketing & Growth',
+    formLabel: 'Marketing & Growth',
     hero: {
       kicker:
         'SERVICE / DIGITAL MARKETING & GROWTH · ISLAMABAD & U.S. MARKETS',
@@ -174,6 +175,63 @@ export const SERVICES: Service[] = [
   },
   {
     num: '02',
+    href: '/ai-video-studio',
+    lead: true,
+    topic: 'ai-video',
+    title: 'AI Video Studio',
+    short: 'Short video and animation, produced every day.',
+    cardPoints: [
+      'Characters & Worlds',
+      'Daily Episode Series',
+      'Social Launch Kits',
+      'Ad & Product Video',
+    ],
+    summary:
+      'Short video and animation produced every day: original characters, episode series, launch kits and ad video, with a person reviewing every video before it is published.',
+    highlights: [
+      'Original Characters',
+      'Style Guides',
+      'Daily Episode Series',
+      'Numbered Short Episodes',
+      'Social Launch Kits',
+      'Posting Calendars',
+      'Ad & Product Video',
+      'Human Review Before Publishing',
+    ],
+    formLabel: 'AI Video Studio',
+    hero: {
+      kicker: 'SERVICE / AI VIDEO STUDIO',
+      title: 'Video your audience watches.',
+      accent: 'Every day.',
+      copy: 'Our studio designs characters, writes episodes and produces short video and animation, using AI tools with human editing.',
+    },
+    sideHeading: 'What we make.',
+    details: [
+      {
+        heading: 'Characters and worlds',
+        copy: 'An original character with a style guide.',
+      },
+      {
+        heading: 'Daily episode series',
+        copy: 'Numbered short episodes, ready to post.',
+      },
+      {
+        heading: 'Social launch kits',
+        copy: 'Profiles, covers, captions and a posting calendar.',
+      },
+      {
+        heading: 'Ad and product video',
+        copy: 'Short video for campaigns and product pages.',
+      },
+    ],
+    band: {
+      heading: 'Put video to work.',
+      copy: 'Tell us the audience and the job the video has to do. We will brief it, build it and publish it.',
+      cta: 'Book a meeting',
+    },
+  },
+  {
+    num: '03',
     href: '/healthcare-virtual-assistants',
     lead: true,
     topic: 'healthcare-va',
@@ -238,7 +296,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    num: '03',
+    num: '04',
     href: '/web-software-development',
     topic: 'web-software',
     title: 'Web & Software Development',
@@ -261,7 +319,7 @@ export const SERVICES: Service[] = [
       'Integrations & APIs',
       'Maintenance, Hosting & Security',
     ],
-    formLabel: 'Web & Software Development',
+    formLabel: 'Web & Software',
     hero: {
       kicker: 'SERVICE / WEB & SOFTWARE DEVELOPMENT',
       title: 'Software that',
@@ -350,7 +408,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    num: '04',
+    num: '05',
     href: '/ai-automation-content',
     topic: 'ai-automation',
     title: 'AI Automation & Content',
@@ -373,7 +431,7 @@ export const SERVICES: Service[] = [
       'Automated Reporting',
       'Brand Consistency & Governance',
     ],
-    formLabel: 'AI Automation & Content',
+    formLabel: 'AI Automation',
     hero: {
       kicker: 'SERVICE / AI AUTOMATION & CONTENT',
       title: 'Automate the busywork.',
@@ -443,7 +501,7 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    num: '05',
+    num: '06',
     href: '/ecommerce-supply-chain',
     topic: 'ecommerce',
     title: 'E-Commerce & Supply Chain',

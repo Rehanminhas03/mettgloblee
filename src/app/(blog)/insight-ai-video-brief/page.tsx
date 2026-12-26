@@ -53,8 +53,8 @@ export default function AiVideoBriefGuide() {
         />
       }
       endHeading={'Need a repeatable content workflow?'}
-      endHref={'/ai-automation-content'}
-      endLabel={'Explore AI Automation & Content'}
+      endHref={'/ai-video-studio'}
+      endLabel={'Explore the AI Video Studio'}
     >
       <JsonLd data={articleJsonLd('/insight-ai-video-brief')} />
       <Prose blocks={BLOCKS} />
