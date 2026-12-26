@@ -8,6 +8,8 @@ export type GuidanceLink = {
 };
 
 export type Guidance = {
+  /** Heading above the links; defaults to the published-work wording. */
+  heading?: string;
   questions: { question: string; answer: string }[];
   links: GuidanceLink[];
   secondarySection?: {
@@ -18,6 +20,38 @@ export type Guidance = {
 
 /** Buyer questions and relevant published work, without unsupported promises. */
 export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
+  '/healthcare-virtual-assistants': {
+    heading: 'Related reading',
+    questions: [
+      {
+        question: 'Do you sign a BAA?',
+        answer:
+          'Yes. We work as a business associate under a signed agreement and follow the safeguards in it.',
+      },
+      {
+        question: 'What hours do assistants work?',
+        answer:
+          'The days, hours and time zone are agreed with each practice before the start.',
+      },
+      {
+        question: 'Can we add or remove an assistant?',
+        answer:
+          'Yes, from the next monthly billing period, with 30 days’ written notice.',
+      },
+    ],
+    links: [
+      {
+        href: '/insight-healthcare-clinic-local-seo',
+        title: 'Local SEO for clinics',
+        copy: 'How private practices capture patient searches and turn them into booked appointments.',
+      },
+      {
+        href: '/digital-marketing-growth',
+        title: 'Grow your practice',
+        copy: 'Websites, local SEO and ads that bring new patients to the front desk.',
+      },
+    ],
+  },
   '/digital-marketing-growth': {
     questions: [
       {
@@ -154,6 +188,11 @@ export const SERVICE_GUIDANCE: Record<ServicePath, Guidance> = {
   },
   '/ecommerce-supply-chain': {
     questions: [
+      {
+        question: 'Can you recover Amazon FBA, Walmart WFS and courier claims?',
+        answer:
+          'Yes. We file and follow up Amazon FBA reimbursement claims for lost, damaged and returned inventory, Walmart WFS reimbursements, courier and logistics claims for lost or damaged shipments, and audit courier invoices to recover overcharges.',
+      },
       {
         question:
           'What is the 18-Month Historical Claims & Reimbursement Audit?',

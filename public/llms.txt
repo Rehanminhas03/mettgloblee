@@ -16,17 +16,22 @@ Serving clients in the USA and Pakistan.
 - **Automotive and Dealership Marketing**: Full-funnel digital marketing, billboard visibility, CRM lead automation, and showroom footfall generation. Verified results include Jetour Ittehad (1,000+ verified leads and 50+ confirmed bookings) and CSM Ittehad EV launch (about 400 leads and 112 confirmed showroom visits).
 - **Search Engine Optimization**: High-authority technical SEO, Local Map Pack optimization, and Answer Engine Optimization (AEO).
 
-### 2. Ecommerce and Marketplace Operations (Amazon and Walmart Claims)
+### 2. Healthcare Virtual Assistants (USA)
+- **Dedicated virtual assistants for US healthcare practices**: calls and scheduling, new patient intake, referrals and messages, letters and records, billing and balance follow-up, and lab and refill requests routed to the provider for approval.
+- **Administrative support only**: assistants do not give medical advice or make clinical decisions. A Business Associate Agreement is signed before any patient information is accessed. Month to month.
+- Page: https://www.mettglobal.com/healthcare-virtual-assistants
+
+### 3. Ecommerce and Marketplace Operations (Amazon and Walmart Claims)
 - **Marketplace Claims Recovery**: Manual forensic audits for Amazon FBA and Walmart WFS lost, damaged, and customer return discrepancies. Over £50,000 recovered in one year for a leading global brand.
 - **Multichannel Marketplace Operations**: Catalog management, inventory planning, and daily operations across Amazon, Walmart Marketplace, Shopify, and eBay.
 - **Remote Warehouse and 3PL Coordination**: Coordinating inbound shipments, pallet prep, and freight invoice reconciliation.
 
-### 3. Web and Software Development
+### 4. Web and Software Development
 - **Custom Dealership ERP and CRM Software**: Tailored platforms connecting vehicle inventory, speed-to-lead routing, and showroom workflows (currently in active development).
 - **High-Performance Web Platforms**: Next.js, TypeScript, and Tailwind CSS architectures engineered for sub-second load times and high Core Web Vitals.
 - **Mobile and Portal Engineering**: Cross-platform Flutter mobile applications and secure B2B client partner portals.
 
-### 4. AI Automation
+### 5. AI Automation
 - **Workflow Automation**: Eliminating manual data entry between forms, spreadsheets, CRMs, and accounting ledgers.
 - **Speed-to-Lead and Customer Inquiries**: Instant WhatsApp/SMS notifications, automated lead routing, and customer support triage assistants with human-in-the-loop review.
 

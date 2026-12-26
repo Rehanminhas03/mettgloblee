@@ -98,7 +98,14 @@ export function SiteHeader() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const items = HEADER_NAV.map(link => ({ name: link.label, link: link.href }));
+  const items = HEADER_NAV.map(link => ({
+    name: link.label,
+    link: link.href,
+    children: link.children?.map(child => ({
+      name: child.label,
+      link: child.href,
+    })),
+  }));
   const current = (href: string) => isCurrent(href, pathname);
 
   return (
@@ -143,15 +150,27 @@ export function SiteHeader() {
 
           <MobileNavMenu id="site-nav" isOpen={open}>
             {HEADER_NAV.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={close}
-                aria-current={current(link.href) ? 'page' : undefined}
-                className={current(link.href) ? 'text-gold' : ''}
-              >
-                {link.label}
-              </Link>
+              <div key={link.href} className="grid gap-3">
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={current(link.href) ? 'page' : undefined}
+                  className={current(link.href) ? 'text-gold' : ''}
+                >
+                  {link.label}
+                </Link>
+                {link.children?.map(child => (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    onClick={close}
+                    aria-current={current(child.href) ? 'page' : undefined}
+                    className={`border-l border-[rgba(184,137,45,.35)] pl-4 text-[14px] font-semibold ${current(child.href) ? 'text-gold' : 'text-[#514d46]'}`}
+                  >
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
             ))}
             <div className="flex items-center gap-3">
               <PhoneLink onClick={close} />

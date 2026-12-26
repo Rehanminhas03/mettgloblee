@@ -6,11 +6,11 @@ export const FAQS = [
   },
   {
     q: 'What does Mett Global actually do?',
-    a: 'We build, grow and automate businesses through four services: Digital Marketing & Growth, Web & Software Development (including custom CRMs), AI Automation & Content, and E-Commerce & Supply Chain. We combine them around a defined business problem.',
+    a: 'Mett Global is a marketing agency with a virtual assistant team for US healthcare practices. We run marketing and websites, and provide dedicated virtual assistants for calls, scheduling, intake and billing follow-up. Web and software, AI automation and e-commerce operations support that work.',
   },
   {
-    q: 'Can you recover Amazon FBA, Walmart WFS and courier claims?',
-    a: 'Yes. We file and follow up Amazon FBA reimbursement claims for lost, damaged and returned inventory, Walmart WFS reimbursements, courier and logistics claims for lost or damaged shipments, and audit courier invoices to recover overcharges.',
+    q: 'Do you provide virtual assistants for US healthcare practices?',
+    a: 'Yes. A dedicated assistant handles calls, scheduling, new patient intake, referrals and billing follow-up inside your own systems. The work is administrative only, and a Business Associate Agreement is signed before any patient information is accessed.',
   },
   {
     q: 'How does an engagement usually start?',

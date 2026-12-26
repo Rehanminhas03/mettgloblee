@@ -10,7 +10,7 @@
 export type ServiceDetail = {
   heading: string;
   copy: string;
-  items: string[];
+  items?: string[];
 };
 
 export type Service = {
@@ -28,6 +28,10 @@ export type Service = {
    * and the last four the right column.
    */
   highlights: string[];
+  /** Shown as a large card on the homepage; the rest sit in a slim row. */
+  lead?: boolean;
+  /** Value of `?topic=` that preselects this service on /appointment. */
+  topic: string;
   /** Option label in the contact form. */
   formLabel: string;
   hero: { kicker: string; title: string; accent: string; copy: string };
@@ -38,6 +42,7 @@ export type Service = {
 
 export type ServicePath =
   | '/digital-marketing-growth'
+  | '/healthcare-virtual-assistants'
   | '/web-software-development'
   | '/ai-automation-content'
   | '/ecommerce-supply-chain';
@@ -46,6 +51,8 @@ export const SERVICES: Service[] = [
   {
     num: '01',
     href: '/digital-marketing-growth',
+    lead: true,
+    topic: 'marketing',
     title: 'Digital Marketing & Growth',
     short: 'Strategy, creative, media and analytics for measurable growth.',
     cardPoints: [
@@ -167,7 +174,73 @@ export const SERVICES: Service[] = [
   },
   {
     num: '02',
+    href: '/healthcare-virtual-assistants',
+    lead: true,
+    topic: 'healthcare-va',
+    title: 'Healthcare Virtual Assistants',
+    short: 'Calls, scheduling, intake and billing support for US practices.',
+    cardPoints: [
+      'Calls & Scheduling',
+      'New Patient Intake',
+      'Referrals & Messages',
+      'Billing Follow-up',
+    ],
+    summary:
+      'Dedicated virtual assistants for US healthcare practices: calls, scheduling, new patient intake, referrals and billing follow-up, working inside your own systems.',
+    highlights: [
+      'Dedicated Assistant',
+      'Calls & Scheduling',
+      'New Patient Intake',
+      'Referrals & Messages',
+      'Letters, Forms & Records',
+      'Balances & Billing Follow-up',
+      'Labs & Refill Requests',
+      'Month to Month',
+    ],
+    formLabel: 'Healthcare Virtual Assistants',
+    hero: {
+      kicker: 'SERVICE / HEALTHCARE VIRTUAL ASSISTANTS · USA',
+      title: 'Your front desk,',
+      accent: 'covered.',
+      copy: 'A dedicated assistant works inside your systems on an agreed schedule. Administrative support only. Month to month.',
+    },
+    sideHeading: 'What your assistant handles.',
+    details: [
+      {
+        heading: 'Calls and scheduling',
+        copy: 'Patient calls, confirmations, rescheduling and cancellations.',
+      },
+      {
+        heading: 'New patient intake',
+        copy: 'Patient details and insurance information.',
+      },
+      {
+        heading: 'Referrals and messages',
+        copy: 'Referrals, faxes, email and provider communication.',
+      },
+      {
+        heading: 'Letters, forms and records',
+        copy: 'Routine documents, reports and chart records.',
+      },
+      {
+        heading: 'Balances and follow-up',
+        copy: 'Statements, billing questions and collections follow-up.',
+      },
+      {
+        heading: 'Labs and refills',
+        copy: 'Orders and refill requests, routed to your provider for approval.',
+      },
+    ],
+    band: {
+      heading: 'Cover your front desk.',
+      copy: 'Tell us how your practice runs today. We will map the front-desk work and match a dedicated assistant to it.',
+      cta: 'Book a meeting',
+    },
+  },
+  {
+    num: '03',
     href: '/web-software-development',
+    topic: 'web-software',
     title: 'Web & Software Development',
     short: 'Websites, stores, CRMs and custom business software.',
     cardPoints: [
@@ -277,8 +350,9 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    num: '03',
+    num: '04',
     href: '/ai-automation-content',
+    topic: 'ai-automation',
     title: 'AI Automation & Content',
     short: 'Practical AI that removes repetitive work and scales content.',
     cardPoints: [
@@ -369,8 +443,9 @@ export const SERVICES: Service[] = [
     },
   },
   {
-    num: '04',
+    num: '05',
     href: '/ecommerce-supply-chain',
+    topic: 'ecommerce',
     title: 'E-Commerce & Supply Chain',
     short: 'Commerce operations from marketplace to supply and claims.',
     cardPoints: [

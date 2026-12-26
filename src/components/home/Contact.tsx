@@ -9,8 +9,8 @@ import { ADDRESS_LINE, MAPS_URL } from '@/lib/site';
 import { TimezoneDeskBadge } from '@/components/site/TimezoneDeskBadge';
 
 const SERVICE_OPTIONS = [
-  ...SERVICES.map(service => service.formLabel),
   'Not sure yet',
+  ...SERVICES.map(service => service.formLabel),
 ];
 
 const ROW =

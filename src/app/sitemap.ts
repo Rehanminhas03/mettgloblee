@@ -75,6 +75,11 @@ const ENTRIES = [
   },
   { path: '/ai-automation-content', lastModified: '2026-10-05', priority: 0.9 },
   {
+    path: '/healthcare-virtual-assistants',
+    lastModified: '2026-12-26',
+    priority: 0.9,
+  },
+  {
     path: '/ecommerce-supply-chain',
     lastModified: '2026-10-18',
     priority: 0.9,
@@ -278,6 +283,7 @@ const UPDATED_PATHS = new Set([
   '/services',
   '/portfolio',
   '/digital-marketing-growth',
+  '/healthcare-virtual-assistants',
   '/web-software-development',
   '/ai-automation-content',
   '/ecommerce-supply-chain',

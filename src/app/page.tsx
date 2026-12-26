@@ -86,6 +86,16 @@ const PROFESSIONAL_SERVICE_JSON_LD = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
+          name: 'Healthcare Virtual Assistants',
+          url: `${SITE_URL}/healthcare-virtual-assistants`,
+          description:
+            'Dedicated virtual assistants for US healthcare practices: calls, scheduling, new patient intake, referrals and billing follow-up.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
           name: 'Web & Software Development',
           url: `${SITE_URL}/web-software-development`,
           description:

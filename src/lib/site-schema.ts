@@ -1,4 +1,7 @@
 import { SITE_URL, SOCIAL_PROFILES, MAPS_URL } from './site';
+import { PHONE } from './navigation';
+
+const TELEPHONE = PHONE.href.replace('tel:', '');
 import { LEADERSHIP } from './leadership';
 
 /* Structured data carried over verbatim from index.html. */
@@ -23,13 +26,13 @@ export const ORGANIZATION_JSON_LD = {
     'Headquartered in Islamabad with U.S. business representation, Mett Global builds growth systems, custom software, AI automation & e-commerce ops for Pakistan & U.S. brands.',
   foundingDate: '2025',
   email: 'contact@mettglobal.com',
-  telephone: '+92-313-426-2282',
+  telephone: TELEPHONE,
   contactPoint: [
     {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       email: 'contact@mettglobal.com',
-      telephone: '+92-313-426-2282',
+      telephone: TELEPHONE,
       areaServed: ['PK', 'Global'],
       availableLanguage: ['English', 'Urdu'],
     },
@@ -55,6 +58,7 @@ export const ORGANIZATION_JSON_LD = {
     'Web development and Next.js applications',
     'Custom CRM and dealership ERP software',
     'Healthcare and medical clinic SEO',
+    'Healthcare virtual assistants for US practices',
     'AI automation workflows and LLMs',
     'Supply chain and warehouse management',
   ],
@@ -72,6 +76,19 @@ export const ORGANIZATION_JSON_LD = {
             'Performance marketing, Meta and Google Ads, SEO, creative production, and full-funnel digital marketing for high-growth businesses and dealerships in the USA and Pakistan.',
           serviceType: 'Digital Marketing Agency',
           areaServed: ['United States', 'Pakistan', 'Worldwide'],
+        },
+      },
+      /* Healthcare virtual assistants */
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Healthcare Virtual Assistants',
+          url: `${SITE_URL}/healthcare-virtual-assistants`,
+          description:
+            'Dedicated virtual assistants for US healthcare practices: calls, scheduling, new patient intake, referrals and billing follow-up. Administrative support only.',
+          serviceType: 'Healthcare Virtual Assistant Services',
+          areaServed: ['United States'],
         },
       },
       /* 2. Ecommerce and marketplace operations (Amazon and Walmart claims) */

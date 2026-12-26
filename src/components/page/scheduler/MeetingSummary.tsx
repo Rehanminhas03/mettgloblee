@@ -1,4 +1,5 @@
-﻿import { ADDRESS_LINE, MAPS_URL } from '@/lib/site';
+import { ADDRESS_LINE, MAPS_URL } from '@/lib/site';
+import { useEffect, useRef } from 'react';
 import { DURATIONS, MEETING_TYPES, TOPICS } from './constants';
 import { SiteLogo } from '@/components/site/SiteLogo';
 import styles from './booking.module.css';
@@ -67,6 +68,14 @@ export function MeetingSummary({
   onDurationChange: (value: string) => void;
 }) {
   const office = meetingType === 'In-person meeting';
+  const topicSelect = useRef<HTMLSelectElement>(null);
+  /* Service pages link here with ?topic=<slug>; the select is uncontrolled so
+     the page stays statically rendered and the topic is applied on arrival. */
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('topic');
+    const match = TOPICS.find(option => option.slug === slug);
+    if (match && topicSelect.current) topicSelect.current.value = match.value;
+  }, []);
   return (
     <aside className={styles.summary}>
       <div className={styles.brand}>
@@ -130,6 +139,7 @@ export function MeetingSummary({
           What would you like to discuss?
         </label>
         <select
+          ref={topicSelect}
           id="meeting-topic"
           className={styles.topic}
           name="topic"

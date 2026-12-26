@@ -23,9 +23,9 @@ export const PAGE_SEO = {
       'Mett Global helps businesses in the USA and Pakistan grow with digital marketing, custom software, AI automation and ecommerce operations.',
   },
   '/services': {
-    title: 'Marketing, Software, AI & Ecommerce Services | Mett Global',
+    title: 'Marketing, Virtual Assistants & Software | Mett Global',
     description:
-      'Four connected capabilities from our Islamabad HQ for US and Pakistani businesses: digital marketing, custom software, AI automation and supply chain.',
+      'Five connected services from our Islamabad HQ: digital marketing, healthcare virtual assistants, custom software, AI automation and e-commerce operations.',
   },
   '/about': {
     title:
@@ -41,7 +41,7 @@ export const PAGE_SEO = {
   '/contact': {
     title: 'Contact Mett Global | Pakistan & USA',
     description:
-      'Start a project with Mett Global. Contact our Islamabad HQ (+92 313 426 2282) or US Business Development Director Usman Rafiq (+1 832-858-0716).',
+      'Start a project with Mett Global. Contact our Islamabad HQ (+92 300 5193214) or US Business Development Director Usman Rafiq (+1 832-858-0716).',
   },
   '/appointment': {
     title: 'Book a Strategy Call | Mett Global',
@@ -79,6 +79,11 @@ export const PAGE_SEO = {
     title: 'Meta Ads & Digital Marketing Agency | Mett Global',
     description:
       'Full-funnel digital marketing, Meta and Google Ads, SEO, and CRM automation for growing businesses in the USA and Pakistan.',
+  },
+  '/healthcare-virtual-assistants': {
+    title: 'Healthcare Virtual Assistants, US Practices | Mett Global',
+    description:
+      'Dedicated virtual assistants for US healthcare practices: calls, scheduling, intake, referrals and billing follow-up. Month to month.',
   },
   '/web-software-development': {
     title: 'Web Apps, ERP & Software Development | Mett Global',
@@ -397,6 +402,7 @@ export function breadcrumbJsonLd(path: PagePath) {
 /** The service routes that also receive `Service` JSON-LD. */
 export const SERVICE_PATHS = [
   '/digital-marketing-growth',
+  '/healthcare-virtual-assistants',
   '/web-software-development',
   '/ai-automation-content',
   '/ecommerce-supply-chain',

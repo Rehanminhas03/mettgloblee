@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { SERVICES, type Service } from '@/lib/services';
 import {
   CARD_COPY,
@@ -12,12 +13,13 @@ import {
 import { Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
-/** Tone rhythm for the four services: dark, light, cream, dark. */
+/** Tone rhythm for the lead services: dark, light (then cream, dark spare). */
 const TONE_BY_NUM: Record<string, Tone> = {
   '01': 'dark',
   '02': 'light',
   '03': 'cream',
   '04': 'dark',
+  '05': 'light',
 };
 
 /**
@@ -68,7 +70,8 @@ function Divider() {
  * the first row.
  */
 export function Services() {
-  const [first, second] = [SERVICES.slice(0, 2), SERVICES.slice(2, 4)];
+  const lead = SERVICES.filter(service => service.lead);
+  const also = SERVICES.filter(service => !service.lead);
 
   return (
     <>
@@ -92,7 +95,7 @@ export function Services() {
           />
 
           <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-8">
-            {first.map(service => (
+            {lead.map(service => (
               <ServiceCard key={service.href} service={service} />
             ))}
           </div>
@@ -102,13 +105,30 @@ export function Services() {
       <section
         id="services-more"
         data-natural
-        aria-label="More services"
+        aria-label="Also offered"
         className="px-pad max-b900:px-7 max-b560:px-6 bg-[#f1ede5] pt-0 pb-[clamp(56px,9vh,96px)]"
       >
-        <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-8">
-          {second.map(service => (
-            <ServiceCard key={service.href} service={service} />
-          ))}
+        <div className="border-t border-[rgba(184,137,45,.35)] pt-6">
+          <p className="mb-4 text-[10px] font-black tracking-[.2em] text-[#8a6a1f]">
+            ALSO OFFERED
+          </p>
+          <ul className="max-b900:grid-cols-1 m-0 grid list-none grid-cols-3 gap-4 p-0">
+            {also.map(service => (
+              <li key={service.href}>
+                <Link
+                  href={service.href}
+                  className="block h-full rounded-2xl border border-[rgba(184,137,45,.3)] bg-white/60 p-5 transition-colors hover:bg-white"
+                >
+                  <span className="block text-[17px] font-semibold tracking-[-.02em]">
+                    {service.title}
+                  </span>
+                  <span className="mt-1 block text-[14px] leading-[1.55] text-[#514d46]">
+                    {service.short}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
