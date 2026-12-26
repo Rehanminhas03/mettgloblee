@@ -93,7 +93,7 @@ export function Contact() {
             </a>
 
             <a href="mailto:rehanminhas@mettglobal.com" className={`group ${ROW}`}>
-              <span className={ROW_LABEL}>Email</span>
+              <span className={ROW_LABEL}>Email, Rehan Minhas</span>
               <b className={ROW_VALUE}>rehanminhas@mettglobal.com</b>
               <i aria-hidden="true" className={DOT} />
             </a>

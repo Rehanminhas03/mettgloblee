@@ -11,7 +11,12 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { pageMetadata } from '@/lib/seo';
 import { FAQS } from '@/lib/faqs';
-import { SITE_URL, MAPS_URL, SOCIAL_PROFILES } from '@/lib/site';
+import {
+  ADDRESS_PARTS,
+  SITE_URL,
+  MAPS_URL,
+  SOCIAL_PROFILES,
+} from '@/lib/site';
 
 export const metadata = pageMetadata('/');
 
@@ -39,15 +44,7 @@ const PROFESSIONAL_SERVICE_JSON_LD = {
   hasMap: MAPS_URL,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Plot # 195, Street 1, I-10/3',
-    addressLocality: 'Islamabad',
-    postalCode: '44000',
-    addressCountry: 'PK',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 33.6515,
-    longitude: 73.045,
+    ...ADDRESS_PARTS,
   },
   openingHoursSpecification: [
     {

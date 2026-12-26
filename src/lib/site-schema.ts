@@ -1,4 +1,10 @@
-import { SITE_URL, SOCIAL_PROFILES, MAPS_URL } from './site';
+import {
+  ADDRESS_PARTS,
+  BRAND_LINE,
+  SITE_URL,
+  SOCIAL_PROFILES,
+  MAPS_URL,
+} from './site';
 import { PHONE } from './navigation';
 
 const TELEPHONE = PHONE.href.replace('tel:', '');
@@ -23,7 +29,7 @@ export const ORGANIZATION_JSON_LD = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo-512.png`,
   description:
-    'Headquartered in Islamabad with U.S. business representation, Mett Global builds growth systems, custom software, AI automation & e-commerce ops for Pakistan & U.S. brands.',
+    'Mett Global is a marketing agency with an in-house AI video studio and a managed virtual assistant team. We help US healthcare practices grow and run their front desks, and we help brands publish video every day.',
   foundingDate: '2025',
   email: 'contact@mettglobal.com',
   telephone: TELEPHONE,
@@ -47,6 +53,7 @@ export const ORGANIZATION_JSON_LD = {
     },
   ],
   slogan: 'The Art of Digital Excellence',
+  disambiguatingDescription: BRAND_LINE,
   areaServed: ['US', 'PK', 'GB', 'CA', 'EU'],
   knowsAbout: [
     'Digital marketing agency Islamabad',
@@ -167,7 +174,7 @@ export const ORGANIZATION_JSON_LD = {
           '@type': 'Service',
           name: 'Healthcare & Local Medical Practice SEO',
           description:
-            'Patient-first website design, HIPAA-compliant digital pathways, and local medical SEO for psychiatric, dental, and medical clinics in the United States (Texas, Illinois).',
+            'Patient-first website design, accessible patient journeys, and local medical SEO for psychiatric, dental, and medical clinics in the United States (Texas, Illinois).',
           serviceType: 'Medical SEO & Web Development',
           areaServed: ['United States'],
         },
@@ -198,10 +205,7 @@ export const ORGANIZATION_JSON_LD = {
   })),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Plot # 195, Street 1, I-10/3',
-    addressLocality: 'Islamabad',
-    postalCode: '44000',
-    addressCountry: 'PK',
+    ...ADDRESS_PARTS,
   },
   hasMap: MAPS_URL,
   sameAs: [...SOCIAL_PROFILES.map(profile => profile.href)],
