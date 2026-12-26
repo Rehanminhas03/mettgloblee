@@ -985,8 +985,8 @@ function Phone({
 function SerenadaJourney() {
   return (
     <Scene
-      title="Serenada: a clearer path to care"
-      steps={['Search for care', 'Explore treatment', 'Request a visit']}
+      title="Serenada: found, then looked after"
+      steps={['Search for care', 'Request a visit', 'Front desk handled']}
     >
       <Panel x={30} y={98} w={230} h={255}>
         <Text x={16} y={32} size={22}>
@@ -1042,65 +1042,116 @@ function SerenadaJourney() {
         <Text x={17} y={32} size={23} gold>
           SERENADA
         </Text>
-        <Text x={17} y={64} size={20}>
+        <Text x={17} y={58} size={18}>
           Care, clearly explained
         </Text>
-        {['Counselling', 'Medication'].map((label, n) => (
-          <g key={label} transform={`translate(${16 + n * 140} 86)`}>
-            <rect
-              width="129"
-              height="68"
-              rx="7"
-              fill={C.dark}
-              stroke={C.line}
-            />
-            <Text x={12} y={30} size={17}>
-              {label}
-            </Text>
-            <Text x={12} y={52} size={15}>
-              Explore care
-            </Text>
-          </g>
-        ))}
-        <path d="M17 170h267" stroke={C.line} />
         <rect
           x="16"
-          y="189"
+          y="74"
           width="269"
-          height="44"
+          height="40"
           rx="8"
           fill="#3b3324"
           stroke={C.gold}
         />
-        <Text x={150} y={218} size={21} center gold>
+        <Text x={150} y={101} size={19} center gold>
           Request an appointment
         </Text>
         <g className={`${s.phase} ${s.phase2}`}>
           <rect
             x="12"
-            y="185"
+            y="70"
             width="277"
-            height="52"
+            height="48"
             rx="10"
             fill="none"
             stroke={C.gold}
           />
         </g>
-        <g transform="translate(16 86)">
-          <rect
-            className={`${s.motion} ${s.careFocus}`}
-            width="129"
-            height="68"
-            rx="7"
-            fill="none"
-            stroke={C.gold}
-          />
-        </g>
+        <path d="M17 132h267" stroke={C.line} />
+        <Text x={17} y={158} size={16} gold>
+          VIRTUAL ASSISTANTS
+        </Text>
+        {['Calls answered', 'Scheduling', 'Patient intake', 'Billing follow-up'].map(
+          (label, n) => (
+            <g
+              key={label}
+              transform={`translate(${16 + (n % 2) * 137} ${174 + Math.floor(n / 2) * 42})`}
+            >
+              <rect
+                width="132"
+                height="34"
+                rx="7"
+                fill={C.dark}
+                stroke={C.line}
+              />
+              <Text x={10} y={23} size={14}>
+                {label}
+              </Text>
+            </g>
+          ),
+        )}
       </Panel>
     </Scene>
   );
 }
 
+function GlumbumJourney() {
+  const extras = [15, 18, 21, 23, 25, 27];
+  const platforms = ['TikTok', 'Instagram Reels', 'Facebook Reels', 'YouTube Shorts'];
+  return (
+    <Scene
+      title="Glumbum: one new video, every day"
+      steps={['Write the episode', 'Produce the video', 'Post everywhere']}
+    >
+      <Panel x={30} y={98} w={270} h={255}>
+        <Text x={16} y={32} size={22} gold>
+          28 days, 28 videos
+        </Text>
+        {Array.from({ length: 28 }, (_, i) => {
+          const bonus = extras.includes(i + 1);
+          return (
+            <rect
+              key={i}
+              x={16 + (i % 7) * 34}
+              y={52 + Math.floor(i / 7) * 38}
+              width="26"
+              height="28"
+              rx="6"
+              fill={bonus ? 'none' : C.gold}
+              fillOpacity={bonus ? 1 : 0.85}
+              stroke={C.gold}
+              strokeWidth="1.5"
+            />
+          );
+        })}
+        <Text x={16} y={226} size={16}>
+          22 story episodes
+        </Text>
+        <Text x={16} y={246} size={16}>
+          6 bonus clips (outlined)
+        </Text>
+      </Panel>
+      <Arrow x={308} y={226} w={28} />
+      <Panel x={346} y={98} w={264} h={255}>
+        <Text x={16} y={32} size={22}>
+          Posted every day
+        </Text>
+        {platforms.map((label, n) => (
+          <g key={label} transform={`translate(16 ${54 + n * 47})`}>
+            <rect width="232" height="38" rx="8" fill={C.dark} stroke={C.line} />
+            <Text x={14} y={26} size={18}>
+              {label}
+            </Text>
+            <g className={`${s.phase} ${s['phase' + (n % 3)]}`}>
+              <Check x={208} y={19} r={11} />
+            </g>
+          </g>
+        ))}
+      </Panel>
+    </Scene>
+  );
+}
 function LimoJourney() {
   return (
     <Scene
@@ -1577,6 +1628,8 @@ export function InterfaceScene({ slug }: { slug: string }) {
       return <Mowing />;
     case 'serenada-mental-health':
       return <SerenadaJourney />;
+    case 'glumbum':
+      return <GlumbumJourney />;
     case 'prospect-smile':
       return <Practice dental />;
     default:

@@ -114,9 +114,15 @@ export const CASE_NAMES: Record<string, CaseName> = {
   'serenada-mental-health': {
     name: 'Found by Patients',
     subtitle:
-      'Healthcare clinic website design, patient portals & local medical SEO in Georgetown & Waco, Texas (USA)',
+      'Website, local SEO and dedicated front-desk virtual assistants for a mental health practice in Georgetown & Waco, Texas (USA)',
     metaTitle:
-      'Medical Clinic Website Design & Healthcare SEO in Texas (USA): Serenada | Mett Global',
+      'Serenada: Website, SEO & Virtual Assistants | Mett Global',
+  },
+  glumbum: {
+    name: 'Glumbum',
+    subtitle:
+      'A daily animated AI video series with social media management across TikTok, Instagram, Facebook and YouTube (USA)',
+    metaTitle: 'Glumbum: Daily AI Video Series & Social Media | Mett Global',
   },
   'prospect-smile': {
     name: 'Smiles, Booked',

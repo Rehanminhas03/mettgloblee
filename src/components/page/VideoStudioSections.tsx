@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Section, SectionHead } from './ui';
 import { Workflow } from './case';
 
@@ -31,6 +32,27 @@ export function VideoStudioSections() {
             label: `${step.label}. ${step.note}`,
           }))}
         />
+      </Section>
+
+      <Section className="!pt-4">
+        <Link
+          href="/portfolio/glumbum"
+          className="border-p-line hover:border-p-gold max-b620:p-6 block rounded-[24px] border bg-white p-8 transition-colors"
+        >
+          <small className="text-p-gold text-[10px] font-black tracking-[.16em]">
+            IN PRACTICE
+          </small>
+          <h3 className="mt-3 mb-2 text-[24px] leading-[1.2] tracking-[-.03em]">
+            Glumbum
+          </h3>
+          <p className="text-p-muted m-0 max-w-[780px] leading-[1.7]">
+            A daily animated series: 28 videos in the launch month, posted on
+            TikTok, Instagram, Facebook and YouTube.
+          </p>
+          <span className="text-p-gold mt-4 block text-xs font-black">
+            View the case study →
+          </span>
+        </Link>
       </Section>
 
       <Section className="bg-[#f6f1e7]">

@@ -8,6 +8,7 @@ import { SectionHeader } from './SectionHeader';
  */
 const FIELDS: { field: string; names: string[] }[] = [
   { field: 'Healthcare, USA', names: ['Serenada Mental Health', 'Prospect Smile'] },
+  { field: 'Entertainment, USA', names: ['Glumbum'] },
   { field: 'Transport, USA', names: ["Luxury O'Hare Limo"] },
   {
     field: 'Automotive, Pakistan',

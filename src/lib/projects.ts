@@ -460,41 +460,47 @@ const RAW_PROJECTS: Project[] = [
     panel: {
       label: 'ENGAGEMENT',
       value: 'Website, SEO and virtual assistants.',
-      copy: 'A clear route from a patient searching for help to booking an appointment.',
+      copy: 'A clear route from a patient searching for help to booking an appointment, and dedicated assistants covering the front desk behind it.',
     },
     about: {
       heading: 'The practice',
       copy: 'Serenada Mental Health is a psychiatric clinic offering clinical counseling and medication management. Its treatments include Spravato for treatment-resistant depression, along with care for depression, anxiety, PTSD, OCD and panic attacks. Patients are often searching at a difficult moment, so the site has to be calm, clear and quick to act on.',
     },
-    scope: ['Website', 'SEO', 'Virtual Assistants'],
+    glance: [
+      { label: 'Website', value: 'Design and development' },
+      { label: 'Search', value: 'Ongoing SEO' },
+      { label: 'Front desk', value: 'Two dedicated virtual assistants' },
+      { label: 'Locations', value: 'Georgetown and Waco, Texas' },
+    ],
+    scope: ['Virtual Assistants', 'Website', 'SEO'],
     delivered: {
       heading: 'What we delivered',
-      copy: 'A website organised around what patients are looking for, and the search visibility to be found for it.',
+      copy: 'Front-desk support for the practice, and a website and search presence that bring patients to it.',
       blocks: [
         {
-          label: '01 / WEBSITE',
+          label: '01 / VIRTUAL ASSISTANTS',
+          title: 'Dedicated front-desk support',
+          copy: 'Two dedicated virtual assistants for calls, scheduling, intake and billing follow-up, working inside the practice’s own systems. Administrative support only.',
+        },
+        {
+          label: '02 / WEBSITE',
           title: 'Design and development',
           copy: 'A clean, accessible website that presents the practice with the calm and clarity patients expect.',
         },
         {
-          label: '02 / SEO',
+          label: '03 / SEO',
           title: 'Ongoing search optimisation',
           copy: 'Continuing SEO work so the practice is found for the conditions and treatments it provides in its local areas.',
         },
         {
-          label: '03 / TREATMENTS',
+          label: '04 / TREATMENTS',
           title: 'Condition and treatment pages',
           copy: 'Dedicated pages for Spravato, depression, anxiety, PTSD, OCD and panic attack treatment, so each search lands on the right answer.',
         },
         {
-          label: '04 / BOOKING',
+          label: '05 / BOOKING',
           title: 'Clear route to an appointment',
           copy: 'A prominent “Book now” action and clear location and contact details across the practice’s sites.',
-        },
-        {
-          label: '05 / VIRTUAL ASSISTANTS',
-          title: 'Dedicated front-desk support',
-          copy: 'Two dedicated virtual assistants for calls, scheduling, intake and billing follow-up, working inside the practice’s own systems. Administrative support only.',
         },
       ],
     },
@@ -502,6 +508,81 @@ const RAW_PROJECTS: Project[] = [
       title: 'Serenada: Website, SEO and Assistants | Mett Global',
       description:
         'Website, ongoing SEO and dedicated virtual assistants Mett Global delivers for Serenada Mental Health, a psychiatric and counseling practice in Texas.',
+    },
+  },
+  {
+    slug: 'glumbum',
+    market: 'international',
+    caseStudy: true,
+    brand: 'GLUMBUM',
+    sector: 'Entertainment · USA',
+    title: 'Glumbum',
+    subtitle: '',
+    accent: '',
+    lede: 'Glumbum is an original animated character. Mett Global writes and produces the episodes with AI video tools and human editing, and manages the posting across four platforms.',
+    links: [],
+    kpis: [
+      { value: '28', label: 'videos in the launch month' },
+      { value: '22', label: 'story episodes, 0:42 to 1:04 each' },
+      { value: '6', label: 'bonus clips, 0:30 to 0:42 each' },
+      { value: '4', label: 'platforms, posted daily' },
+    ],
+    panel: {
+      label: 'LAUNCH MONTH',
+      value: 'One new video, every day.',
+      copy: 'Each video posted with its own caption and cover image on TikTok, Instagram Reels, Facebook Reels and YouTube Shorts.',
+    },
+    glance: [
+      { label: 'Service', value: 'AI Video Studio' },
+      { label: 'Also', value: 'Social media management' },
+      { label: 'Cadence', value: 'One new video every day' },
+      { label: 'Platforms', value: 'TikTok, Instagram, Facebook, YouTube' },
+    ],
+    about: {
+      heading: 'The problem',
+      copy: 'A new character needed an audience from day one. That meant a steady stream of episodes, on every platform, starting on the first day of the launch.',
+    },
+    scope: ['AI Video', 'Episodes', 'Social Media Management'],
+    delivered: {
+      heading: 'The work',
+      copy: 'A month of story episodes and bonus clips, written, produced and posted to a daily calendar.',
+      blocks: [
+        {
+          label: '01 / EPISODES',
+          title: 'Daily story episodes',
+          copy: '22 story episodes of 0:42 to 1:04 each, opening with “Operation: Last Present” and “Glumbum Arrives (Episode 0)”.',
+        },
+        {
+          label: '02 / BONUS CLIPS',
+          title: 'Bonus clips between episodes',
+          copy: '6 extra clips of 0:30 to 0:42 each, placed through weeks three and four to keep the daily rhythm.',
+        },
+        {
+          label: '03 / CAPTIONS & COVERS',
+          title: 'A caption and cover for every video',
+          copy: 'Every one of the 28 videos is posted with its own caption and cover image.',
+        },
+        {
+          label: '04 / SOCIAL MEDIA',
+          title: 'Posting managed for the client',
+          copy: 'A daily calendar across TikTok, Instagram Reels, Facebook Reels and YouTube Shorts, with Mett Global handling the posting.',
+        },
+      ],
+    },
+    flow: {
+      heading: 'The launch month',
+      copy: 'Four weeks, one video a day.',
+      steps: [
+        'Week 1, days 1 to 7: seven story episodes, starting with “Operation: Last Present”.',
+        'Week 2, days 8 to 14: seven story episodes, from “Goat Parkour” to “Rocket”.',
+        'Week 3, days 15 to 21: four story episodes and three bonus clips.',
+        'Week 4, days 22 to 28: four story episodes and three bonus clips, ending with “Bowling”.',
+      ],
+    },
+    seo: {
+      title: 'Glumbum: Daily AI Video Series & Social Media | Mett Global',
+      description:
+        'A daily animated AI video series for Glumbum: 28 videos in the launch month, posted on TikTok, Instagram, Facebook and YouTube by Mett Global.',
     },
   },
   {

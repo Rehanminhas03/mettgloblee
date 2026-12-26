@@ -5,19 +5,21 @@ import type { WorkCard } from './caseStudies';
  * more than one service. E-commerce and supply chain is the six international
  * operations case studies, which render through OperationsJourney.
  */
-export type ServiceTabId = 'marketing' | 'web' | 'ai' | 'healthcare-va';
+export type ServiceTabId = 'marketing' | 'ai-video' | 'healthcare-va' | 'web' | 'ai';
 
 export const SERVICE_TABS: { id: ServiceTabId; label: string }[] = [
+  { id: 'healthcare-va', label: 'Healthcare Virtual Assistants' },
+  { id: 'ai-video', label: 'AI Video Studio' },
   { id: 'marketing', label: 'Digital Marketing & Growth' },
   { id: 'web', label: 'Web & Software Development' },
   { id: 'ai', label: 'AI Automation & Content' },
-  { id: 'healthcare-va', label: 'Healthcare Virtual Assistants' },
   // E-commerce and supply chain case studies are hidden from the portfolio for now.
   // { id: 'ecommerce', label: 'E-Commerce & Supply Chain' },
 ];
 
 const BRANDS: Record<ServiceTabId, string[]> = {
   'healthcare-va': ['SERENADA MENTAL HEALTH'],
+  'ai-video': ['GLUMBUM'],
   marketing: [
     'JETOUR ITTEHAD',
     'HYUNDAI ISLAMABAD',
@@ -35,7 +37,7 @@ const BRANDS: Record<ServiceTabId, string[]> = {
     'PROSPECT SMILE',
     "LUXURY O'HARE LIMO",
   ],
-  ai: ['JETOUR ITTEHAD', 'HYUNDAI ISLAMABAD', 'CSM ITTEHAD'],
+  ai: ['JETOUR ITTEHAD', 'HYUNDAI ISLAMABAD', 'CSM ITTEHAD', 'GLUMBUM'],
 };
 
 export function forService(
