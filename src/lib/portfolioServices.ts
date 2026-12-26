@@ -5,16 +5,19 @@ import type { WorkCard } from './caseStudies';
  * more than one service. E-commerce and supply chain is the six international
  * operations case studies, which render through OperationsJourney.
  */
-export type ServiceTabId = 'marketing' | 'web' | 'ai' | 'ecommerce';
+export type ServiceTabId = 'marketing' | 'web' | 'ai' | 'healthcare-va';
 
 export const SERVICE_TABS: { id: ServiceTabId; label: string }[] = [
   { id: 'marketing', label: 'Digital Marketing & Growth' },
   { id: 'web', label: 'Web & Software Development' },
   { id: 'ai', label: 'AI Automation & Content' },
-  { id: 'ecommerce', label: 'E-Commerce & Supply Chain' },
+  { id: 'healthcare-va', label: 'Healthcare Virtual Assistants' },
+  // E-commerce and supply chain case studies are hidden from the portfolio for now.
+  // { id: 'ecommerce', label: 'E-Commerce & Supply Chain' },
 ];
 
-const BRANDS: Record<Exclude<ServiceTabId, 'ecommerce'>, string[]> = {
+const BRANDS: Record<ServiceTabId, string[]> = {
+  'healthcare-va': ['SERENADA MENTAL HEALTH'],
   marketing: [
     'JETOUR ITTEHAD',
     'HYUNDAI ISLAMABAD',
@@ -39,6 +42,5 @@ export function forService(
   cards: WorkCard[],
   service: ServiceTabId,
 ): WorkCard[] {
-  if (service === 'ecommerce') return [];
   return cards.filter(card => BRANDS[service].includes(card.brand));
 }

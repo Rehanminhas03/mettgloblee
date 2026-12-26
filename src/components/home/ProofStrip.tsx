@@ -1,14 +1,13 @@
 import Link from 'next/link';
-import { caseStudies } from '@/content/operations-case-studies';
 import { INTERNATIONAL, LOCAL } from '@/lib/portfolio';
 
 /**
  * Three numbers under the hero, each linking to the page that backs it. The
- * project count is read from the published portfolio, so it rises on its own
+ * project count is read from the portfolio cards shown on /portfolio, so it rises on its own
  * when a case study is added.
  */
 export function ProofStrip() {
-  const projects = LOCAL.length + INTERNATIONAL.length + caseStudies.length;
+  const projects = LOCAL.length + INTERNATIONAL.length;
   const items = [
     {
       value: '1,000+',
