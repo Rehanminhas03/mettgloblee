@@ -38,8 +38,8 @@ export default function PortfolioPage() {
           </span>
         }
       >
-        Clients and projects across growth, eCommerce, web, automation and
-        operations. Detailed case studies are linked where published.
+        Clients and projects across virtual assistants, AI video, growth, web and
+        automation. Detailed case studies are linked where published.
       </PageHero>
 
       <PortfolioTabs
@@ -50,8 +50,8 @@ export default function PortfolioPage() {
               <div id="international" className="scroll-mt-24">
                 <Section>
                   <SectionHead heading="International clients">
-                    Websites, search and virtual assistants for healthcare
-                    practices and local businesses in the USA.
+                    Virtual assistants, AI video and websites for healthcare
+                    practices and brands in the USA.
                   </SectionHead>
 
                   {/* E-commerce and supply chain case studies are hidden from the portfolio for now.

@@ -48,6 +48,7 @@ const ENTRIES = [
     priority: 0.6,
   },
   { path: '/portfolio/sfykea', lastModified: '2026-10-05', priority: 0.8 },
+  { path: '/portfolio/glumbum', lastModified: '2026-12-27', priority: 0.7 },
   {
     path: '/portfolio/serenada-mental-health',
     lastModified: '2026-10-05',
