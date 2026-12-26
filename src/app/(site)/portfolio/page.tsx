@@ -4,7 +4,7 @@ import { PageHero, HeroAccent } from '@/components/page/PageHero';
 import { ContactBand } from '@/components/page/ContactBand';
 import { Btn, Section, SectionHead } from '@/components/page/ui';
 import { JsonLd } from '@/components/JsonLd';
-import { OperationsJourney } from '@/components/case-studies/OperationsJourney';
+// import { OperationsJourney } from '@/components/case-studies/OperationsJourney';
 import { WorkCardGrid } from '@/components/site/WorkCards';
 import { PortfolioTabs } from '@/components/site/PortfolioTabs.client';
 import { INTERNATIONAL, LOCAL, withoutStats } from '@/lib/portfolio';
@@ -31,10 +31,10 @@ export default function PortfolioPage() {
         }
         actions={
           <span className="flex flex-wrap gap-3">
-            <Btn href="#local" variant="dark">
-              Local clients
+            <Btn href="#international" variant="dark">
+              International clients
             </Btn>
-            <Btn href="#international">International clients</Btn>
+            <Btn href="#local">Local clients</Btn>
           </span>
         }
       >
@@ -47,27 +47,17 @@ export default function PortfolioPage() {
         panels={{
           all: (
             <>
-              <div id="local" className="scroll-mt-24">
-                <Section>
-                  <SectionHead heading="Local clients">
-                    Projects and partners in Pakistan.
-                  </SectionHead>
-                  <WorkCardGrid items={withoutStats(LOCAL)} />
-                </Section>
-              </div>
-
               <div id="international" className="scroll-mt-24">
-                <Section className="!pt-8">
+                <Section>
                   <SectionHead heading="International clients">
-                    Marketplace operations, supply chain delivery, websites and
-                    software for international businesses.
+                    Websites, search and virtual assistants for healthcare
+                    practices and local businesses in the USA.
                   </SectionHead>
 
+                  {/* E-commerce and supply chain case studies are hidden from the portfolio for now.
                   <OperationsJourney />
+                  */}
 
-                  <h3 className="mt-14 mb-8 text-[clamp(28px,3vw,42px)] leading-[1.05] tracking-[-.04em]">
-                    Websites and software
-                  </h3>
                   {INTERNATIONAL.length ? (
                     <WorkCardGrid
                       items={withoutStats(INTERNATIONAL)}
@@ -89,6 +79,15 @@ export default function PortfolioPage() {
                   )}
                 </Section>
               </div>
+              <div id="local" className="scroll-mt-24">
+                <Section className="!pt-8">
+                  <SectionHead heading="Local clients">
+                    Projects and partners in Pakistan.
+                  </SectionHead>
+                  <WorkCardGrid items={withoutStats(LOCAL)} />
+                </Section>
+              </div>
+
             </>
           ),
           ...Object.fromEntries(
@@ -98,28 +97,20 @@ export default function PortfolioPage() {
               return [
                 tab.id,
                 <Section key={tab.id}>
-                  {local.length ? (
+                  {intl.length ? (
                     <>
-                      <SectionHead heading="Local clients">
-                        Projects and partners in Pakistan.
-                      </SectionHead>
-                      <WorkCardGrid items={local} />
-                    </>
-                  ) : null}
-                  {tab.id === 'ecommerce' ? (
-                    <>
-                      <SectionHead heading="International clients">
-                        Marketplace operations and supply chain delivery for
-                        international businesses.
-                      </SectionHead>
-                      <OperationsJourney />
-                    </>
-                  ) : intl.length ? (
-                    <div className={local.length ? 'mt-[70px]' : ''}>
                       <SectionHead heading="International clients">
                         Projects for international businesses.
                       </SectionHead>
                       <WorkCardGrid items={intl} titleAs="h4" />
+                    </>
+                  ) : null}
+                  {local.length ? (
+                    <div className={intl.length ? 'mt-[70px]' : ''}>
+                      <SectionHead heading="Local clients">
+                        Projects and partners in Pakistan.
+                      </SectionHead>
+                      <WorkCardGrid items={local} />
                     </div>
                   ) : null}
                 </Section>,

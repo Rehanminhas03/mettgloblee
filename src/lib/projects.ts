@@ -453,20 +453,20 @@ const RAW_PROJECTS: Project[] = [
     subtitle:
       'A patient-first website and SEO for a mental health practice serving Georgetown and Waco, Texas',
     accent: '',
-    lede: 'Website design and development, with ongoing SEO, for a psychiatric and counseling practice serving Georgetown and Waco, Texas.',
+    lede: 'Website design and development, ongoing SEO and dedicated virtual assistants for a psychiatric and counseling practice serving Georgetown and Waco, Texas.',
     links: [
       { label: 'Visit website', href: 'https://www.serenadamentalhealth.com/' },
     ],
     panel: {
       label: 'ENGAGEMENT',
-      value: 'Website and ongoing SEO.',
+      value: 'Website, SEO and virtual assistants.',
       copy: 'A clear route from a patient searching for help to booking an appointment.',
     },
     about: {
       heading: 'The practice',
       copy: 'Serenada Mental Health is a psychiatric clinic offering clinical counseling and medication management. Its treatments include Spravato for treatment-resistant depression, along with care for depression, anxiety, PTSD, OCD and panic attacks. Patients are often searching at a difficult moment, so the site has to be calm, clear and quick to act on.',
     },
-    scope: ['Website', 'SEO'],
+    scope: ['Website', 'SEO', 'Virtual Assistants'],
     delivered: {
       heading: 'What we delivered',
       copy: 'A website organised around what patients are looking for, and the search visibility to be found for it.',
@@ -491,12 +491,17 @@ const RAW_PROJECTS: Project[] = [
           title: 'Clear route to an appointment',
           copy: 'A prominent “Book now” action and clear location and contact details across the practice’s sites.',
         },
+        {
+          label: '05 / VIRTUAL ASSISTANTS',
+          title: 'Dedicated front-desk support',
+          copy: 'Two dedicated virtual assistants for calls, scheduling, intake and billing follow-up, working inside the practice’s own systems. Administrative support only.',
+        },
       ],
     },
     seo: {
-      title: 'Found by Patients: Serenada Website & SEO | Mett Global',
+      title: 'Serenada: Website, SEO and Assistants | Mett Global',
       description:
-        'Website design, development and ongoing SEO Mett Global delivered for Serenada Mental Health, a psychiatric and counseling practice in Texas.',
+        'Website, ongoing SEO and dedicated virtual assistants Mett Global delivers for Serenada Mental Health, a psychiatric and counseling practice in Texas.',
     },
   },
   {

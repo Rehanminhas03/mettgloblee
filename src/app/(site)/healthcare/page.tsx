@@ -29,7 +29,7 @@ const PROOF = [
   {
     name: 'Serenada Mental Health',
     meta: 'Georgetown and Waco, Texas',
-    work: 'Website and SEO.',
+    work: 'Website, SEO and two dedicated virtual assistants.',
     href: '/portfolio/serenada-mental-health',
   },
   {
