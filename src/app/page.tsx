@@ -6,7 +6,6 @@ import { Hero } from '@/components/home/Hero';
 import { Intro } from '@/components/home/Intro';
 import { HomeTracking } from '@/components/home/HomeTracking';
 import { Partners } from '@/components/home/Partners';
-import { ProofStrip } from '@/components/home/ProofStrip';
 import { Services } from '@/components/home/Services';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { SiteHeader } from '@/components/site/SiteHeader';
@@ -160,7 +159,6 @@ export default function HomePage() {
         <Intro />
         <main id="main-content" data-home>
           <Hero />
-          <ProofStrip />
           <Services />
           <Partners />
           <Faq />
