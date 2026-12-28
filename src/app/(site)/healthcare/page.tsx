@@ -2,45 +2,120 @@ import Link from 'next/link';
 import { PageShell } from '@/components/page/PageShell';
 import { PageHero, HeroAccent } from '@/components/page/PageHero';
 import { ContactBand } from '@/components/page/ContactBand';
-import { Section, SectionHead } from '@/components/page/ui';
+import { Btn, Section, SectionHead } from '@/components/page/ui';
+import { Workflow } from '@/components/page/case';
+import { WorkCardGrid } from '@/components/site/WorkCards';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd, pageMetadata, pageJsonLd } from '@/lib/seo';
-import { LEADERSHIP } from '@/lib/leadership';
+import { INTERNATIONAL } from '@/lib/portfolio';
+import { PHONE } from '@/lib/navigation';
 
 export const metadata = pageMetadata('/healthcare');
 
-const WAYS = [
+const CARD = 'border-p-line rounded-3xl border bg-white p-8';
+const EYEBROW = 'text-p-gold text-[10px] font-black tracking-[.16em]';
+const TICK =
+  "before:text-p-gold relative pl-6 text-[16px] leading-[1.65] text-[#3d3a34] before:absolute before:left-0 before:content-['✓']";
+
+const FRONT_DESK = [
+  'Calls ring while staff are checking patients in.',
+  'Referrals and faxes wait for someone to find the time.',
+  'Confirmations, reschedules and cancellations pile up.',
+  'Balances and follow-ups slip between busy days.',
+];
+
+const TASKS = [
   {
-    label: 'GROW',
-    title: 'Websites, local SEO and ads that bring patients to your practice.',
-    href: '/digital-marketing-growth',
-    cta: 'Marketing & Growth',
+    title: 'Calls and scheduling',
+    copy: 'Patient calls, confirmations, rescheduling and cancellations, so the calendar stays full and accurate.',
   },
   {
-    label: 'RUN',
-    title:
-      'Dedicated assistants for calls, scheduling, intake and billing follow-up.',
-    href: '/healthcare-virtual-assistants',
-    cta: 'Healthcare Virtual Assistants',
+    title: 'New patient intake',
+    copy: 'Patient details and insurance information collected and entered into your systems.',
+  },
+  {
+    title: 'Referrals and messages',
+    copy: 'Referrals, faxes, email and provider communication followed up instead of left in a queue.',
+  },
+  {
+    title: 'Letters, forms and records',
+    copy: 'Routine documents, reports and chart records prepared for your team to review.',
+  },
+  {
+    title: 'Balances and follow-up',
+    copy: 'Statements, billing questions and collections follow-up handled consistently.',
+  },
+  {
+    title: 'Labs and refills',
+    copy: 'Orders and refill requests prepared and routed to your provider for approval.',
   },
 ];
 
-const PROOF = [
-  {
-    name: 'Serenada Mental Health',
-    meta: 'Georgetown and Waco, Texas',
-    work: 'Website, SEO and two dedicated virtual assistants.',
-    href: '/portfolio/serenada-mental-health',
-  },
-  {
-    name: 'Prospect Smile',
-    meta: 'Mount Prospect, Illinois',
-    work: 'Website and local SEO.',
-    href: '/portfolio/prospect-smile',
-  },
+const PROVIDER_ONLY = [
+  'Medical advice and clinical decisions',
+  'Approving refills and lab orders',
+  'Approving referrals',
+  'Reviewing and signing clinical notes',
+];
+
+const STEPS = [
+  'A call to map your front-desk work.',
+  'Agreement and Business Associate Agreement signed.',
+  'Individual logins issued for each assistant.',
+  'Work begins, with backup cover during leave.',
+];
+
+const PROTECTION = [
+  'A Business Associate Agreement is signed before any patient information is accessed.',
+  'Each assistant uses individual logins, limited to what the work needs.',
+  'Patient information is not copied or stored outside your systems unless you authorise it in writing.',
+  'Any suspected security incident is reported to you promptly.',
+  'Assistants work remotely from Pakistan.',
+];
+
+const TERMS = [
+  { label: 'Fee', value: 'A fixed monthly fee per assistant' },
+  { label: 'Setup', value: 'No setup charge' },
+  { label: 'Commitment', value: 'Month to month, with 30 days’ notice' },
+  { label: 'Pricing', value: 'On request' },
 ];
 
 const QUESTIONS = [
+  {
+    question: 'What does a healthcare virtual assistant do?',
+    answer:
+      'A dedicated assistant handles front-desk administration inside your own systems: calls and scheduling, new patient intake, referrals and messages, letters and records, balance follow-up, and lab and refill requests routed to your provider. The work is administrative only.',
+  },
+  {
+    question: 'Do you give medical advice or make clinical decisions?',
+    answer:
+      'No. Assistants do not give medical advice or make clinical decisions. Refills, lab orders, referrals and clinical notes are reviewed and approved by your licensed providers.',
+  },
+  {
+    question: 'Do you sign a BAA?',
+    answer:
+      'Yes. We work as a business associate under a signed agreement and follow the safeguards in it. It is signed before any patient information is accessed.',
+  },
+  {
+    question: 'Which systems do assistants work in?',
+    answer:
+      'Your own. Each assistant gets individual logins, limited to what the work needs, and patient information stays in your systems unless you authorise otherwise in writing.',
+  },
+  {
+    question: 'Where are the assistants based, and what hours do they work?',
+    answer:
+      'Assistants work remotely from Pakistan. The days, hours and time zone are agreed with each practice before the start, and backup cover is arranged for leave.',
+  },
+  {
+    question: 'How much billing support is included?',
+    answer:
+      'Billing support covers statements, billing questions and collections follow-up. Ask us on a call if your practice needs something more specific.',
+  },
+  {
+    question: 'How does pricing and the contract work?',
+    answer:
+      'A fixed monthly fee per assistant, with no setup charge. It runs month to month, and you can add or remove an assistant from the next monthly billing period with 30 days’ written notice. Pricing is shared on request.',
+  },
   {
     question: 'Do you only work with healthcare?',
     answer:
@@ -53,10 +128,11 @@ const QUESTIONS = [
   },
 ];
 
-const CARD = 'border-p-line rounded-3xl border bg-white p-8';
-
 export default function HealthcarePage() {
-  const usman = LEADERSHIP.find(person => person.email.startsWith('usman'));
+  const serenada = INTERNATIONAL.filter(
+    card => card.brand === 'SERENADA MENTAL HEALTH',
+  );
+  const prospect = INTERNATIONAL.filter(card => card.brand === 'PROSPECT SMILE');
 
   return (
     <PageShell>
@@ -84,66 +160,117 @@ export default function HealthcarePage() {
           </>
         }
         actions={
-          <a
-            href="/appointment?topic=healthcare-va"
-            className="border-p-ink bg-p-ink inline-flex items-center justify-center rounded-full border px-5 py-[15px] text-xs font-extrabold text-white"
-          >
-            Book a healthcare strategy session
-          </a>
+          <span className="flex flex-wrap gap-3">
+            <Btn href="/appointment?topic=healthcare-va" variant="dark">
+              Book a healthcare strategy session
+            </Btn>
+            <Btn href="#assistants">See what an assistant handles</Btn>
+          </span>
         }
       >
         Marketing and virtual assistants for US healthcare practices, from one
-        team.
+        team. Grow the patient list, and free your front desk to focus on the
+        patients in the room.
       </PageHero>
 
+      {/* The problem, in the practice's own terms */}
       <Section className="!pt-4">
+        <SectionHead heading="Where the front desk gets stretched.">
+          Most practices do not lack good staff. They lack hours. The same few
+          people carry every one of these at once.
+        </SectionHead>
+        <ul className="max-b760:grid-cols-1 m-0 grid list-none grid-cols-2 gap-x-10 gap-y-4 p-0">
+          {FRONT_DESK.map(item => (
+            <li key={item} className={TICK}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Two ways we help */}
+      <Section className="bg-[#f6f1e7]">
         <SectionHead heading="Two ways we help.">
           Start with either one. Both work from the same team.
         </SectionHead>
         <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-5">
-          {WAYS.map(way => (
-            <Link
-              key={way.href}
-              href={way.href}
-              className={`${CARD} hover:border-p-gold flex flex-col transition-colors`}
-            >
-              <small className="text-p-gold text-[10px] font-black tracking-[.16em]">
-                {way.label}
-              </small>
-              <h3 className="mt-4 mb-6 text-[24px] leading-[1.25] tracking-[-.03em]">
-                {way.title}
-              </h3>
-              <span className="text-p-gold mt-auto text-xs font-black">
-                {way.cta} →
-              </span>
-            </Link>
-          ))}
+          <Link
+            href="/digital-marketing-growth"
+            className={`${CARD} hover:border-p-gold flex flex-col transition-colors`}
+          >
+            <small className={EYEBROW}>GROW</small>
+            <h3 className="mt-4 mb-6 text-[24px] leading-[1.25] tracking-[-.03em]">
+              Websites, local SEO and ads that bring patients to your practice.
+            </h3>
+            <span className="text-p-gold mt-auto text-xs font-black">
+              Marketing &amp; Growth →
+            </span>
+          </Link>
+          <Link
+            href="/healthcare-virtual-assistants"
+            className={`${CARD} hover:border-p-gold flex flex-col transition-colors`}
+          >
+            <small className={EYEBROW}>RUN</small>
+            <h3 className="mt-4 mb-6 text-[24px] leading-[1.25] tracking-[-.03em]">
+              Dedicated assistants for calls, scheduling, intake and billing
+              follow-up.
+            </h3>
+            <span className="text-p-gold mt-auto text-xs font-black">
+              Healthcare Virtual Assistants →
+            </span>
+          </Link>
         </div>
       </Section>
 
-      <Section className="bg-[#f6f1e7]">
-        <SectionHead heading="Our work.">
-          Published case studies for healthcare practices.
-        </SectionHead>
-        <div className="max-b900:grid-cols-1 grid grid-cols-2 gap-5">
-          {PROOF.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`${CARD} hover:border-p-gold transition-colors`}
-            >
-              <h3 className="m-0 text-[24px] leading-[1.2] tracking-[-.03em]">
-                {item.name}
-              </h3>
-              <p className="text-p-muted mt-2 mb-0">
-                {item.meta}. {item.work}
-              </p>
-              <span className="text-p-gold mt-5 block text-xs font-black">
-                View the case study →
-              </span>
-            </Link>
-          ))}
+      {/* What an assistant handles */}
+      <div id="assistants" className="scroll-mt-24">
+        <Section>
+          <SectionHead heading="What your assistant handles.">
+            One dedicated assistant, working inside your systems on an agreed
+            schedule. Administrative support only.
+          </SectionHead>
+          <div className="max-b900:grid-cols-2 max-b620:grid-cols-1 grid grid-cols-3 gap-4">
+            {TASKS.map((task, index) => (
+              <div key={task.title} className={CARD}>
+                <small className={EYEBROW}>
+                  {String(index + 1).padStart(2, '0')}
+                </small>
+                <h3 className="mt-3 mb-2 text-[20px] leading-[1.25] tracking-[-.02em]">
+                  {task.title}
+                </h3>
+                <p className="text-p-muted m-0 text-[15px] leading-[1.65]">
+                  {task.copy}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      </div>
+
+      {/* Boundaries */}
+      <Section className="!pt-0">
+        <div className="border-p-line max-b620:p-6 rounded-[24px] border border-l-[3px] border-l-[#b8892d] bg-[#f6f1e7] p-8">
+          <small className={EYEBROW}>WHAT STAYS WITH YOUR PROVIDERS</small>
+          <p className="mt-3 mb-5 max-w-[780px] text-[18px] leading-[1.7]">
+            Assistants do not give medical advice or make clinical decisions.
+            Your licensed providers review and approve:
+          </p>
+          <ul className="max-b620:grid-cols-1 m-0 grid list-none grid-cols-2 gap-x-10 gap-y-3 p-0">
+            {PROVIDER_ONLY.map(item => (
+              <li key={item} className={TICK}>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
+      </Section>
+
+      {/* Proof */}
+      <Section className="bg-[#f6f1e7]">
+        <SectionHead heading="In practice.">
+          Published work for healthcare practices in Texas and Illinois.
+        </SectionHead>
+        <WorkCardGrid items={[...serenada, ...prospect]} cols={2} />
         <p className="mt-8 mb-0">
           <Link
             href="/insight-healthcare-clinic-local-seo"
@@ -154,32 +281,56 @@ export default function HealthcarePage() {
         </p>
       </Section>
 
-      {usman ? (
-        <Section>
-          <div className={`${CARD} max-w-[560px]`}>
-            <small className="text-p-gold text-[10px] font-black tracking-[.16em]">
-              U.S. BUSINESS DEVELOPMENT
-            </small>
-            <h2 className="my-3 text-[26px]">{usman.name}</h2>
-            {usman.phone ? (
-              <a
-                href={usman.phone.href}
-                className="text-p-gold block py-1 font-bold"
-              >
-                Call{' '}
-                <span className="whitespace-nowrap">{usman.phone.label}</span>
-              </a>
-            ) : null}
-            <a
-              href={`mailto:${usman.email}`}
-              className="text-p-gold block py-1 font-bold"
-            >
-              {usman.email}
-            </a>
-          </div>
-        </Section>
-      ) : null}
+      {/* How it starts */}
+      <Section>
+        <SectionHead heading="How it starts.">
+          Four steps from the first call to a working assistant.
+        </SectionHead>
+        <Workflow
+          steps={STEPS.map((label, index) => ({
+            num: String(index + 1).padStart(2, '0'),
+            label,
+          }))}
+        />
+      </Section>
 
+      {/* Data protection */}
+      <Section className="bg-[#f6f1e7]">
+        <SectionHead heading="How your data is protected.">
+          Administrative support, inside your systems, under a signed agreement.
+        </SectionHead>
+        <ul className="max-b900:grid-cols-1 m-0 grid list-none grid-cols-2 gap-x-10 gap-y-4 p-0">
+          {PROTECTION.map(item => (
+            <li key={item} className={TICK}>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 mb-0">
+          <Link href="/trust" className="text-p-gold text-sm font-black">
+            More on how we protect your business →
+          </Link>
+        </p>
+      </Section>
+
+      {/* Terms */}
+      <Section>
+        <SectionHead heading="Simple terms.">
+          One fixed fee per assistant, with no setup charge and no lock-in.
+        </SectionHead>
+        <dl className="max-b900:grid-cols-2 max-b620:grid-cols-1 m-0 grid grid-cols-4 gap-3">
+          {TERMS.map(term => (
+            <div key={term.label} className={`${CARD} !p-6`}>
+              <dt className={EYEBROW}>{term.label.toUpperCase()}</dt>
+              <dd className="m-0 mt-2 text-[17px] leading-[1.35] font-bold">
+                {term.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {/* Questions */}
       <section className="max-b620:px-6 px-[8vw] py-16">
         <div className="max-w-[900px]">
           <h2 className="mb-8 text-[clamp(30px,4vw,48px)] leading-[1.1] tracking-[-.04em]">
@@ -200,6 +351,23 @@ export default function HealthcarePage() {
           ))}
         </div>
       </section>
+
+      {/* Contact */}
+      <Section className="!pt-0">
+        <div className={`${CARD} max-w-[560px]`}>
+          <small className={EYEBROW}>HEALTHCARE ENQUIRIES</small>
+          <h2 className="my-3 text-[26px]">Rehan Minhas</h2>
+          <a
+            href="mailto:rehanminhas@mettglobal.com"
+            className="text-p-gold block py-1 font-bold"
+          >
+            rehanminhas@mettglobal.com
+          </a>
+          <a href={PHONE.href} className="text-p-gold block py-1 font-bold">
+            Call <span className="whitespace-nowrap">{PHONE.label}</span>
+          </a>
+        </div>
+      </Section>
 
       <ContactBand
         heading="Grow the practice. Free up the desk."
